@@ -1,20 +1,25 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Agropettina | Calidad en Producción - Especialistas en Ajo, Cebolla y Zanahoria</title>
-  <meta name="description" content="Agropettina S.A.S. - Productores especializados en cultivo de ajo (Ajo Morado y Ajo Colorado), cebolla y zanahoria en el Valle de Uco, Mendoza. Producción primaria y mercado interno, junto a Bio Cuyo Exportaciones S.A.">
+  <title>Agropettina | Calidad en Producción — Especialistas en Ajo, Valle de Uco</title>
+  <meta name="description" content="Agropettina S.A.S. — Productores especializados en cultivo de Ajo Morado y Ajo Colorado, cebolla y zanahoria en el Valle de Uco, Mendoza. Producción primaria y mercado interno, junto a Bio Cuyo Exportaciones S.A.">
   <meta name="keywords" content="Agropettina, Agropettina SAS, Bio Cuyo Exportaciones S.A., Ajo Morado, Ajo Colorado, Valle de Uco Mendoza, produccion primaria ajo, cebolla, zanahoria, mercado interno">
 
   <!-- Open Graph / Social Media -->
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Agropettina | Calidad en Producción - Productores Especializados en Ajo">
+  <meta property="og:title" content="Agropettina | Calidad en Producción — Productores Especializados en Ajo">
   <meta property="og:description" content="Cultivar la tierra, impulsar el desarrollo. Productores especializados en Ajo Morado y Ajo Colorado, cebolla y zanahoria en el Valle de Uco, Mendoza.">
-  <meta property="og:image" content="assets/images/ajo-morado-10.jpg">
+  <meta property="og:image" content="assets/images/ajo-colorado-14.jpg">
 
   <!-- Favicon oficial Agropettina -->
   <link rel="icon" type="image/png" href="assets/images/agropettina-icon.png">
+
+  <!-- Editorial Agritech Typography (Instrument Sans + IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="assets/css/styles.css">
@@ -41,240 +46,455 @@
   }
   </script>
 </head>
-<body>
+<body class="is-loading">
 
   <!-- ========================================================================
-       SITE HEADER / NAVIGATION
+       00. SIGNATURE PRELOADER CURTAIN
+       ======================================================================== -->
+  <div class="preloader" id="sitePreloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-top">
+        <span class="mono-label">AGROPETTINA S.A.S.</span>
+        <span class="mono-label">33°35'S · 69°08'W — MENDOZA</span>
+      </div>
+      <div class="preloader-center">
+        <img src="assets/images/agropettina-logo-light.png" alt="Agropettina" class="preloader-logo" width="180" height="114">
+        <div class="preloader-bar-track">
+          <div class="preloader-bar-fill" id="preloaderBarFill"></div>
+        </div>
+      </div>
+      <div class="preloader-bottom">
+        <span class="mono-label">CALIDAD EN PRODUCCIÓN PRIMARIA</span>
+        <span class="preloader-counter" id="preloaderCounter">00%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Scroll Reading Progress Line -->
+  <div class="scroll-progress-track" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+  </div>
+
+  <!-- ========================================================================
+       01. ARCHITECTURAL PERSISTENT NAVIGATION
        ======================================================================== -->
   <header class="site-header" id="topHeader">
-    <div class="container nav-wrapper">
+    <div class="container header-grid">
       <a href="#inicio" class="brand-logo" aria-label="Agropettina Inicio">
-        <!-- Logo oficial Agropettina (adaptado a modo claro y oscuro) -->
-        <img src="assets/images/agropettina-logo.png" alt="Agropettina - Calidad en Producción" class="logo-official-png agropettina-logo-light-theme" width="215" height="136">
-        <img src="assets/images/agropettina-logo-light.png" alt="Agropettina - Calidad en Producción" class="logo-official-png agropettina-logo-dark-theme" width="215" height="136">
+        <img src="assets/images/agropettina-logo-light.png" alt="Agropettina - Calidad en Producción" class="logo-img logo-on-dark" width="142" height="90">
+        <img src="assets/images/agropettina-logo.png" alt="Agropettina - Calidad en Producción" class="logo-img logo-on-light" width="142" height="90">
       </a>
 
-      <!-- Desktop Navigation Menu -->
-      <nav class="nav-links" id="mainNav">
-        <a href="#inicio" class="nav-link active">Inicio</a>
-        <a href="#nosotros" class="nav-link">Nosotros</a>
-        <a href="#variedades" class="nav-link">Especialidad</a>
-        <a href="#catalogo" class="nav-link">Catálogo</a>
-        <a href="#sanidad" class="nav-link">Sanidad</a>
-        <a href="#galeria" class="nav-link">Galería</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#nosotros" class="nav-link" data-index="01">Origen</a>
+        <a href="#variedades" class="nav-link" data-index="02">Cultivos</a>
+        <a href="#catalogo" class="nav-link" data-index="03">Catálogo</a>
+        <a href="#sanidad" class="nav-link" data-index="04">Sanidad</a>
+        <a href="#galeria" class="nav-link" data-index="05">Campo</a>
+        <a href="#contacto" class="nav-link" data-index="06">Contacto</a>
       </nav>
 
-      <!-- Header Actions: Theme Toggle & Direct Redirect to Bio Cuyo for Quotes -->
       <div class="header-actions">
-        <button class="theme-toggle-btn" id="themeToggleBtn" aria-label="Cambiar modo de color" title="Cambiar tema">
-          <!-- Sun Icon for Light Mode -->
-          <svg class="theme-icon-sun" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <!-- Moon Icon for Dark Mode -->
-          <svg class="theme-icon-moon" viewBox="0 0 24 24">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
-
-        <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn btn-primary btn-sm header-cta-btn">
-          <span>Cotizar en Bio Cuyo</span>
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-            <polyline points="15 3 21 3 21 9"></polyline>
-            <line x1="10" y1="14" x2="21" y2="3"></line>
-          </svg>
+        <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn-kinetic btn-header-cta">
+          <span class="btn-label">Cotizar en Bio Cuyo</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
         </a>
 
-        <!-- Mobile Drawer Toggle -->
-        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú">
-          <svg viewBox="0 0 24 24" fill="none">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Abrir menú" aria-expanded="false">
+          <span class="burger-line"></span>
+          <span class="burger-line"></span>
         </button>
       </div>
     </div>
   </header>
 
+  <!-- Mobile Fullscreen Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <div class="mobile-drawer-meta">
+        <span class="mono-label">MENÚ · AGROPETTINA S.A.S.</span>
+        <span class="mono-label">VALLE DE UCO, MENDOZA</span>
+      </div>
+      <nav class="mobile-drawer-nav" aria-label="Navegación móvil">
+        <a href="#nosotros" class="mobile-nav-link"><span class="mono-index">01</span><span>El Origen</span></a>
+        <a href="#variedades" class="mobile-nav-link"><span class="mono-index">02</span><span>Especialidad</span></a>
+        <a href="#catalogo" class="mobile-nav-link"><span class="mono-index">03</span><span>Catálogo Oficial</span></a>
+        <a href="#sanidad" class="mobile-nav-link"><span class="mono-index">04</span><span>Genética y Sanidad</span></a>
+        <a href="#galeria" class="mobile-nav-link"><span class="mono-index">05</span><span>Galería de Fincas</span></a>
+        <a href="#contacto" class="mobile-nav-link"><span class="mono-index">06</span><span>Contacto</span></a>
+      </nav>
+      <div class="mobile-drawer-footer">
+        <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn-kinetic btn-lime btn-full">
+          <span class="btn-label">Cotizar Exportación en Bio Cuyo</span>
+          <span class="btn-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a href="https://wa.me/5492610000000?text=Hola%20Agropettina,%20deseo%20realizar%20una%20consulta%20sobre%20producci%C3%B3n%20y%20mercado%20interno." target="_blank" rel="noopener" class="mobile-secondary-link">
+          WhatsApp Directo · Mercado Interno ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
   <main>
     <!-- ========================================================================
-         HERO SECTION
+         02. HERO — EDITORIAL AGRITECH STAGE (DEEP SOIL OLIVE + MACRO SPECIMEN)
          ======================================================================== -->
     <section class="hero-section" id="inicio">
-      <div class="hero-bg-media">
-        <!-- Fotografía real de cultivo en campo; reemplazar por fotografía real de fincas con vista a la cordillera provista por la cliente -->
-        <img src="assets/images/lab-instalacion.jpg" alt="Cultivo de ajo en crecimiento en Valle de Uco, Mendoza - Agropettina" width="1600" height="961">
+      <div class="hero-media-stage" aria-hidden="true">
+        <img
+          src="assets/images/lab-instalacion.jpg"
+          alt=""
+          class="hero-parallax-img"
+          id="heroParallaxImg"
+          width="1600"
+          height="961"
+        >
+        <div class="hero-scrim"></div>
+        <div class="hero-grid-overlay"></div>
       </div>
-      <div class="hero-overlay-gradient"></div>
 
-      <div class="container hero-content">
-        <div class="hero-badge-container">
-          <span class="hero-badge">
-            <span style="font-size: 1.1rem;">🌱</span>
-            Producción Primaria y Mercado Interno • Valle de Uco, Mendoza
-          </span>
+      <div class="container hero-layout">
+        <!-- Top Telemetry Bar -->
+        <div class="hero-meta-bar" data-reveal="up">
+          <div class="hero-meta-left">
+            <span class="live-dot"></span>
+            <span class="mono-label">PRODUCCIÓN PRIMARIA Y MERCADO INTERNO</span>
+          </div>
+          <div class="hero-meta-right">
+            <span class="mono-label">VALLE DE UCO, MENDOZA · ARGENTINA</span>
+            <span class="meta-divider">/</span>
+            <span class="mono-label">DESDE HACE +35 AÑOS</span>
+          </div>
         </div>
 
-        <h1 class="hero-title">
-          Productores Especializados en Ajo: <span class="hero-title-gradient">Calidad en Producción</span>
-        </h1>
+        <!-- Center Editorial Display + Macro Specimen Frame -->
+        <div class="hero-main-grid">
+          <div class="hero-headline-col">
+            <h1 class="hero-title" data-reveal="up" data-delay="80">
+              Cultivar la tierra.<br>
+              Especialistas en ajo<br>
+              <span class="hero-title-accent">de origen cuyano.</span>
+            </h1>
+          </div>
 
-        <p class="hero-subtitle">
-          En <strong>Agropettina</strong> nos dedicamos a la producción primaria y al mercado interno en el Valle de Uco, Mendoza. Somos <strong>productores especializados</strong> en el cultivo de ajo —con nuestras variedades insignia <strong>Ajo Morado</strong> y <strong>Ajo Colorado</strong>—, además de producir <strong>cebolla</strong> y <strong>zanahoria</strong>. Más de 35 años de experiencia produciendo con excelencia agronómica para los mercados más exigentes del mundo.
-        </p>
-
-        <div class="hero-cta-group">
-          <a href="#catalogo" class="btn btn-primary btn-lg">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="7" height="7"></rect>
-              <rect x="14" y="3" width="7" height="7"></rect>
-              <rect x="14" y="14" width="7" height="7"></rect>
-              <rect x="3" y="14" width="7" height="7"></rect>
-            </svg>
-            Ver Catálogo de Productos
-          </a>
-          <a href="#galeria" class="btn btn-secondary btn-lg" style="backdrop-filter: blur(8px); background: rgba(255, 255, 255, 0.15); color: #ffffff; border-color: rgba(255, 255, 255, 0.3);">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            Explorar Galería de Fincas
-          </a>
+          <aside class="hero-specimen-card" data-reveal="up" data-delay="180">
+            <div class="specimen-header">
+              <span class="mono-label">SPECIMEN 01</span>
+              <span class="mono-label">AJO COLORADO</span>
+            </div>
+            <div class="specimen-img-frame">
+              <img
+                src="assets/images/ajo-colorado-14.jpg"
+                alt="Bulbo de Ajo Colorado cultivado en el Valle de Uco por Agropettina"
+                width="640"
+                height="480"
+              >
+            </div>
+            <div class="specimen-footer">
+              <div>
+                <span class="specimen-metric-label">SANIDAD SEMILLA</span>
+                <span class="specimen-metric-val">100% Virus-Free</span>
+              </div>
+              <a href="#variedades" class="specimen-jump" aria-label="Ver variedades insignia">
+                <span>Variedades</span>
+                <span>↓</span>
+              </a>
+            </div>
+          </aside>
         </div>
 
-        <!-- Animated Numerical Stats (strictly primary production & group trajectory) -->
-        <div class="hero-stats-grid">
-          <div class="stat-item">
-            <div class="stat-number" data-target="350">
-              350<span class="stat-suffix">+</span>
-            </div>
-            <div class="stat-label">Hectáreas en Valle de Uco</div>
+        <!-- Bottom Statement & Actions -->
+        <div class="hero-bottom-grid" data-reveal="up" data-delay="240">
+          <p class="hero-lead">
+            En <strong>Agropettina S.A.S.</strong> producimos nuestras variedades insignia —<strong>Ajo Morado</strong> y <strong>Ajo Colorado</strong>—, además de <strong>cebolla</strong> y <strong>zanahoria</strong>, al pie de la Cordillera de los Andes. Producción primaria de precisión para el mercado interno y respaldo exportador junto a <strong>Bio Cuyo Exportaciones S.A.</strong>
+          </p>
+
+          <div class="hero-cta-group">
+            <a href="#catalogo" class="btn-kinetic btn-lime">
+              <span class="btn-label">Explorar Catálogo</span>
+              <span class="btn-arrow" aria-hidden="true">↓</span>
+            </a>
+            <a href="#sanidad" class="btn-kinetic btn-ghost-light">
+              <span class="btn-label">Genética y Laboratorio</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </a>
           </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="35">
-              35<span class="stat-suffix">+ Años</span>
+        </div>
+
+        <!-- Architectural KPI Strip -->
+        <div class="hero-kpi-strip" data-reveal="up" data-delay="300">
+          <div class="kpi-cell">
+            <span class="kpi-index">01</span>
+            <div class="kpi-value">
+              <span class="stat-number" data-target="350">350</span><span class="kpi-unit">+ ha</span>
             </div>
-            <div class="stat-label">De experiencia produciendo</div>
+            <p class="kpi-label">Superficie productiva en Valle de Uco</p>
           </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="100">
-              100<span class="stat-suffix">%</span>
+
+          <div class="kpi-cell">
+            <span class="kpi-index">02</span>
+            <div class="kpi-value">
+              <span class="stat-number" data-target="35">35</span><span class="kpi-unit">+ años</span>
             </div>
-            <div class="stat-label">Semillas libres de virus</div>
+            <p class="kpi-label">De trayectoria familiar produciendo</p>
           </div>
-          <div class="stat-item">
-            <div class="stat-number" data-target="2018">
-              2018
+
+          <div class="kpi-cell">
+            <span class="kpi-index">03</span>
+            <div class="kpi-value">
+              <span class="stat-number" data-target="100">100</span><span class="kpi-unit">%</span>
             </div>
-            <div class="stat-label">Alianza exportadora con Bio Cuyo</div>
+            <p class="kpi-label">Semillas saneadas libres de virus</p>
+          </div>
+
+          <div class="kpi-cell">
+            <span class="kpi-index">04</span>
+            <div class="kpi-value">
+              <span class="stat-number" data-target="2018">2018</span>
+            </div>
+            <p class="kpi-label">Alianza exportadora con Bio Cuyo S.A.</p>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         GROUP ENDORSEMENT BANNER (BIO CUYO EXPORTACIONES S.A.)
+         03. NARRATIVE STAGE I — EL ORIGEN & MANIFESTO (MINERAL CANVAS #F4EDE6)
          ======================================================================== -->
-    <section class="endorsement-section">
+    <section class="section-editorial canvas-light" id="nosotros">
       <div class="container">
-        <div class="group-endorsement-banner">
-          <div class="group-endorsement-text">
-            <span class="group-endorsement-icon">🤝</span>
-            <div>
-              <div class="group-endorsement-title">Mismo Grupo Productor y Familiar</div>
-              <p class="group-endorsement-desc">
-                <strong>Agropettina</strong> y <strong>Bio Cuyo Exportaciones S.A.</strong> forman parte del mismo grupo productor y familiar, unificando el cultivo agronómico de excelencia en el Valle de Uco con <strong>más de 35 años de experiencia</strong> exportando el ajo argentino a México, Australia, Brasil, Canadá y otros. Agropettina se enfoca exclusivamente en la producción primaria y el mercado interno, mientras que desde 2018 la exportación se canaliza a través de Bio Cuyo Exportaciones S.A.
+        <div class="editorial-split">
+          <div class="editorial-rail">
+            <div class="sticky-rail-content">
+              <span class="section-index">[ 01 — EL ORIGEN ]</span>
+              <div class="rail-coords">
+                <span>VALLE DE UCO</span>
+                <span>MENDOZA, ARGENTINA</span>
+                <span>33°35'S · 69°08'W</span>
+              </div>
+              <p class="rail-note">
+                Clima seco de altura, amplitud térmica diaria y agua pura de deshielo cordillerano.
               </p>
             </div>
           </div>
-          <div class="group-endorsement-action">
-            <div class="biocuyo-logo-container">
-              <!-- Dark logo for light theme -->
-              <img src="assets/images/biocuyo-logo-dark.png" alt="Bio Cuyo Exportaciones S.A." class="biocuyo-mini-logo biocuyo-logo-light">
-              <!-- White logo for dark theme -->
-              <img src="assets/images/biocuyo-logo.png" alt="Bio Cuyo Exportaciones S.A." class="biocuyo-mini-logo biocuyo-logo-dark">
+
+          <div class="editorial-body">
+            <h2 class="manifesto-statement" id="manifestoReveal">
+              <span class="manifesto-phrase">Al pie de la Cordillera de los Andes,</span>
+              <span class="manifesto-phrase">las condiciones del Valle de Uco moldean</span>
+              <span class="manifesto-phrase">ajos de alto tenor aromático, cebolla y zanahoria</span>
+              <span class="manifesto-phrase">con estándar de clase mundial.</span>
+            </h2>
+
+            <p class="editorial-intro-copy" data-reveal="up">
+              La excelencia agronómica no ocurre al azar. Combina décadas de lectura del suelo mendocino, propagación sanitaria en laboratorio y un curado respetuoso de los tiempos naturales del bulbo.
+            </p>
+
+            <!-- 3 Architectural Pillars (Hairline Divided) -->
+            <div class="pillars-grid">
+              <article class="pillar-item" data-reveal="up" data-delay="60">
+                <div class="pillar-top">
+                  <span class="mono-index">01 / GENÉTICA</span>
+                  <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M10 2v7.31M14 9.3V2M8.5 2h7M14 9.3a6.5 6.5 0 1 1-4 0"/>
+                  </svg>
+                </div>
+                <h3>Genética y Sanidad Superior</h3>
+                <p>Garantizamos semillas 100% libres de virus mediante trabajos continuos en laboratorios especializados, preservando vigor, calibre y uniformidad en cada campaña.</p>
+              </article>
+
+              <article class="pillar-item" data-reveal="up" data-delay="120">
+                <div class="pillar-top">
+                  <span class="mono-index">02 / POSTCOSECHA</span>
+                  <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M12 7v5l3.5 2"/>
+                  </svg>
+                </div>
+                <h3>Secado y Curado Natural</h3>
+                <p>El secado natural de nuestros cultivos permite el cierre progresivo de las túnicas, evitando la deshidratación prematura bajo estricto control de temperatura y humedad.</p>
+              </article>
+
+              <article class="pillar-item" data-reveal="up" data-delay="180">
+                <div class="pillar-top">
+                  <span class="mono-index">03 / DESTINOS</span>
+                  <svg class="pillar-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>
+                  </svg>
+                </div>
+                <h3>Alcance Internacional</h3>
+                <p>A través de nuestra alianza familiar con <strong>Bio Cuyo Exportaciones S.A.</strong>, nuestra producción llega a mercados exigentes como México, Australia, Brasil, Canadá y España.</p>
+              </article>
             </div>
-            <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn btn-secondary btn-sm biocuyo-btn">
-              <span>Ir a Bio Cuyo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
+
+            <!-- Group Family Endorsement Architectural Bar -->
+            <div class="alliance-strip" data-reveal="up">
+              <div class="alliance-strip-left">
+                <span class="mono-label accent-olive">MISMO GRUPO PRODUCTOR Y FAMILIAR</span>
+                <h4>Producción primaria en Agropettina. Exportación en Bio Cuyo S.A.</h4>
+                <p>
+                  <strong>Bio Cuyo Exportaciones S.A. no produce</strong>; es <strong>Agropettina</strong> quien cultiva en el campo y abastece el mercado interno, mientras que desde 2018 la comercialización internacional se canaliza a través de Bio Cuyo Exportaciones S.A.
+                </p>
+              </div>
+              <div class="alliance-strip-right">
+                <img src="assets/images/biocuyo-logo-dark.png" alt="Bio Cuyo Exportaciones S.A." class="alliance-logo-img" width="160" height="68">
+                <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn-kinetic btn-olive btn-sm">
+                  <span class="btn-label">Ir a Bio Cuyo</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         ABOUT / NUESTRA HISTORIA Y VALLE DE UCO
+         04. NARRATIVE STAGE II — INTERACTIVE VARIETY SHOWCASE (AGRARIAN OLIVE #404F1D)
          ======================================================================== -->
-    <section class="section-padding" id="nosotros" style="background: var(--bg-body); padding-top: 3.5rem;">
+    <section class="section-editorial canvas-olive" id="variedades">
       <div class="container">
-        <div class="section-header">
-          <span class="section-pretitle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M12 2L2 7l10 5 10-5-10-5z"></path>
-              <path d="M2 17l10 5 10-5"></path>
-            </svg>
-            VALLE DE UCO, MENDOZA, ARGENTINA
-          </span>
-          <h2 class="section-title">El Origen de Nuestra Calidad</h2>
-          <p class="section-subtitle">
-            Ubicados al pie de la Cordillera de los Andes, las condiciones climáticas del Valle de Uco brindan una amplitud térmica inigualable y agua pura de deshielo, ideales para el desarrollo de ajos de alto tenor aromático, cebolla y zanahoria de calidad superior.
+        <div class="section-head-split" data-reveal="up">
+          <div>
+            <span class="section-index on-dark">[ 02 — NUESTRA ESPECIALIDAD ]</span>
+            <h2 class="display-title on-dark">
+              Dos variedades insignia de ajo.<br>
+              Cuatro cultivos de precisión.
+            </h2>
+          </div>
+          <p class="section-head-desc on-dark">
+            Seleccioná cada cultivo para explorar su perfil aromático, ventana de cosecha y rol dentro de nuestro sistema de rotación agronómica en Mendoza.
           </p>
         </div>
 
-        <div class="feature-strip-grid">
-          <div class="feature-strip-card">
-            <div class="feature-icon-box">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 2C8 6 4 10 4 15a8 8 0 0 0 16 0c0-5-4-9-8-13z"></path>
-              </svg>
-            </div>
-            <div>
-              <h3>Genética y Sanidad Superior</h3>
-              <p>Garantizamos semillas 100% libres de virus mediante trabajos en laboratorios especializados, manteniendo el vigor y la sanidad en cada ciclo productivo.</p>
+        <div class="showcase-interactive-grid">
+          <!-- Left Sticky Visual & Telemetry Stage -->
+          <div class="showcase-stage-col">
+            <div class="showcase-viewer" id="varietyViewer">
+              <div class="viewer-topbar">
+                <span class="mono-label" id="viewerCode">VAR-01 · INSIGNIA</span>
+                <span class="mono-label" id="viewerWindow">NOVIEMBRE — ENERO</span>
+              </div>
+
+              <div class="viewer-media" id="viewerMedia">
+                <img src="assets/images/ajo-morado-10.jpg" alt="Ajo Morado cosechado en fincas de Agropettina" id="viewerImg">
+              </div>
+
+              <div class="viewer-telemetry">
+                <div class="telemetry-row">
+                  <span class="mono-label">TENOR AROMÁTICO</span>
+                  <div class="aroma-meter" id="viewerMeter" aria-label="Intensidad aromática">
+                    <span class="meter-seg active"></span>
+                    <span class="meter-seg active"></span>
+                    <span class="meter-seg active"></span>
+                    <span class="meter-seg active"></span>
+                    <span class="meter-seg"></span>
+                  </div>
+                </div>
+                <div class="telemetry-row">
+                  <span class="mono-label">DESTINO PRINCIPAL</span>
+                  <span class="telemetry-val" id="viewerOrigin">Mercado Interno &amp; Exportación (vía Bio Cuyo)</span>
+                </div>
+                <div class="telemetry-row">
+                  <span class="mono-label">SANIDAD</span>
+                  <span class="telemetry-val" id="viewerHealth">Semilla 100% libre de virus</span>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="feature-strip-card">
-            <div class="feature-icon-box orange">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <path d="M12 6v6l4 2"></path>
-              </svg>
-            </div>
-            <div>
-              <h3>Secado y Curado Tradicional</h3>
-              <p>El secado natural de nuestros productos permite el cierre natural de las túnicas, evitando la deshidratación prematura y cuidando en cada etapa la temperatura y la humedad.</p>
-            </div>
-          </div>
+          <!-- Right Interactive Crop Index Rows -->
+          <div class="showcase-list-col" role="tablist" aria-label="Cultivos de Agropettina">
+            <button
+              type="button"
+              class="variety-row is-active"
+              data-variety="ajo-morado"
+              role="tab"
+              aria-selected="true"
+            >
+              <div class="variety-row-head">
+                <span class="mono-index">01</span>
+                <div class="variety-title-group">
+                  <h3>Ajo Morado</h3>
+                  <span class="variety-tag">Variedad Insignia · Cosecha Temprana</span>
+                </div>
+                <span class="variety-indicator" aria-hidden="true">→</span>
+              </div>
+              <p class="variety-row-desc">
+                Bulbos firmes con estrías violáceas vibrantes, aroma equilibrado y cosecha temprana en las fincas del Valle de Uco. Destaca por su sanidad en campo y excelente presentación comercial.
+              </p>
+            </button>
 
-          <div class="feature-strip-card">
-            <div class="feature-icon-box green">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <div>
-              <h3>Alcance Internacional</h3>
-              <p>A través de nuestra alianza con <strong>Bio Cuyo Exportaciones S.A.</strong>, nuestra calidad del Valle de Uco llega a destinos como <strong>México, Australia, Brasil, Canadá, España y otros</strong>.</p>
+            <button
+              type="button"
+              class="variety-row"
+              data-variety="ajo-colorado"
+              role="tab"
+              aria-selected="false"
+            >
+              <div class="variety-row-head">
+                <span class="mono-index">02</span>
+                <div class="variety-title-group">
+                  <h3>Ajo Colorado</h3>
+                  <span class="variety-tag">Variedad Insignia · Alto Tenor Aromático</span>
+                </div>
+                <span class="variety-indicator" aria-hidden="true">→</span>
+              </div>
+              <p class="variety-row-desc">
+                Piel rojiza intensa, dientes compactos, carácter firme y la máxima expresión aromática del terruño mendocino. Ideal para conservación prolongada y mercados de alta exigencia.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              class="variety-row"
+              data-variety="cebolla"
+              role="tab"
+              aria-selected="false"
+            >
+              <div class="variety-row-head">
+                <span class="mono-index">03</span>
+                <div class="variety-title-group">
+                  <h3>Cebolla Amarilla y Roja</h3>
+                  <span class="variety-tag">Rotación Agronómica · Producción Primaria</span>
+                </div>
+                <span class="variety-indicator" aria-hidden="true">→</span>
+              </div>
+              <p class="variety-row-desc">
+                Cultivo complementario clave en la rotación sustentable de nuestros suelos del Valle de Uco. Bulbos uniformes con túnicas firmes orientados al mercado interno.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              class="variety-row"
+              data-variety="zanahoria"
+              role="tab"
+              aria-selected="false"
+            >
+              <div class="variety-row-head">
+                <span class="mono-index">04</span>
+                <div class="variety-title-group">
+                  <h3>Zanahoria de Campo</h3>
+                  <span class="variety-tag">Producción Hortícola · Agua de Deshielo</span>
+                </div>
+                <span class="variety-indicator" aria-hidden="true">→</span>
+              </div>
+              <p class="variety-row-desc">
+                Producida en suelos seleccionados con agua pura de deshielo. Raíces firmes, textura crujiente y gran dulzor natural con cosecha escalonada de temporada.
+              </p>
+            </button>
+
+            <div class="showcase-bottom-actions">
+              <a href="#catalogo" class="btn-kinetic btn-lime">
+                <span class="btn-label">Ver Fichas Agronómicas</span>
+                <span class="btn-arrow" aria-hidden="true">↓</span>
+              </a>
+              <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn-kinetic btn-ghost-light">
+                <span class="btn-label">Cotizar en Bio Cuyo</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
         </div>
@@ -282,615 +502,641 @@
     </section>
 
     <!-- ========================================================================
-         SPECIALTY SHOWCASE (AJO MORADO & AJO COLORADO)
+         05. OFFICIAL AGRONOMIC CATALOG & HARVEST CALENDAR (MINERAL CANVAS #F4EDE6)
          ======================================================================== -->
-    <section class="section-padding specialty-garlic-section" id="variedades">
-      <div class="container specialty-garlic-grid">
-        <div class="specialty-media-wrapper">
-          <div class="specialty-main-img-card">
-            <img src="assets/images/ajo-morado-10.jpg" alt="Ajo Morado cosechado en fincas de Agropettina en el Valle de Uco" width="600" height="480" loading="lazy">
-          </div>
-          <div class="specialty-badge-floating">
-            <div class="specialty-badge-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            </div>
-            <div>
-              <div class="specialty-badge-title">Ajo Morado y Ajo Colorado</div>
-              <div class="specialty-badge-sub">Dos variedades insignia cultivadas por Agropettina</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="specialty-content">
-          <span class="section-pretitle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-            </svg>
-            NUESTRA ESPECIALIDAD DE AUTOR
-          </span>
-          <h2 class="section-title">Ajos Cultivados con Sello Cuyano</h2>
-          <p class="specialty-description">
-            <strong>Bio Cuyo Exportaciones S.A. no produce</strong>; es <strong>Agropettina</strong> quien cultiva en el campo nuestras dos variedades insignia adaptadas al terruño de Mendoza: <strong>Ajo Morado</strong> y <strong>Ajo Colorado</strong>. Complementamos nuestra especialidad principal en ajo con la producción agrícola de <strong>cebolla</strong> y <strong>zanahoria</strong>.
-          </p>
-
-          <div class="specialty-points-list">
-            <div class="specialty-point">
-              <div class="specialty-point-icon">🧄</div>
-              <div>
-                <h4>Ajo Morado</h4>
-                <p>Estrías violáceas vibrantes, aroma equilibrado y cosecha temprana en las fincas del Valle de Uco.</p>
-              </div>
-            </div>
-
-            <div class="specialty-point">
-              <div class="specialty-point-icon">🧄</div>
-              <div>
-                <h4>Ajo Colorado</h4>
-                <p>Piel rojiza intensa, alto tenor aromático, carácter firme y excelente expresión del terruño mendocino.</p>
-              </div>
-            </div>
-
-            <div class="specialty-point">
-              <div class="specialty-point-icon">🧅</div>
-              <div>
-                <h4>Cebolla</h4>
-                <p>Cultivo complementario en rotación agronómica para cuidar la fertilidad del suelo y abastecer el mercado interno.</p>
-              </div>
-            </div>
-
-            <div class="specialty-point">
-              <div class="specialty-point-icon">🥕</div>
-              <div>
-                <h4>Zanahoria</h4>
-                <p>Producción hortícola en suelos seleccionados del Valle de Uco, fresca y de gran dulzor natural.</p>
-              </div>
-            </div>
-          </div>
-
-          <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
-            <a href="#catalogo" class="btn btn-garlic">
-              Ver Catálogo Oficial
-            </a>
-            <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn btn-secondary">
-              <span>Cotizar en Bio Cuyo</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                <polyline points="15 3 21 3 21 9"></polyline>
-                <line x1="10" y1="14" x2="21" y2="3"></line>
-              </svg>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         INTERACTIVE PRODUCT CATALOG (WITHOUT LOGISTICS OR PEELED GARLIC)
-         ======================================================================== -->
-    <section class="section-padding catalog-section" id="catalogo">
+    <section class="section-editorial canvas-light" id="catalogo">
       <div class="container">
-        <div class="section-header">
-          <span class="section-pretitle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polygon points="12 8 8 12 12 16 16 12 12 8"></polygon>
-            </svg>
-            PRODUCCIÓN PRIMARIA — VALLE DE UCO
-          </span>
-          <h2 class="section-title">Catálogo oficial de productos</h2>
-          <p class="section-subtitle">
-            Productos de exportación y mercado interno. Conocé las características agronómicas, tenores de aromatización y fincas de origen de nuestros cultivos.
+        <div class="section-head-split" data-reveal="up">
+          <div>
+            <span class="section-index">[ 03 — CATÁLOGO OFICIAL ]</span>
+            <h2 class="display-title">Producción Primaria — Valle de Uco</h2>
+          </div>
+          <p class="section-head-desc">
+            Explorá las características agronómicas, tenores de aromatización, ventanas de cosecha y sanidad vegetal de cada cultivo producido por Agropettina.
           </p>
         </div>
 
-        <!-- Catalog Toolbar: Search + Category Pills -->
-        <div class="catalog-toolbar">
-          <div class="catalog-search-box">
-            <svg class="catalog-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        <!-- Architectural Toolbar -->
+        <div class="catalog-toolbar" data-reveal="up">
+          <div class="catalog-tabs" role="tablist" aria-label="Filtrar catálogo por cultivo">
+            <button type="button" class="tab-btn is-active" data-category="todos" role="tab">Todos <span class="tab-count">04</span></button>
+            <button type="button" class="tab-btn" data-category="ajos" role="tab">Ajos <span class="tab-count">02</span></button>
+            <button type="button" class="tab-btn" data-category="cebollas" role="tab">Cebollas <span class="tab-count">01</span></button>
+            <button type="button" class="tab-btn" data-category="zanahorias" role="tab">Zanahorias <span class="tab-count">01</span></button>
+          </div>
+
+          <div class="catalog-search-wrap">
+            <svg class="search-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="11" cy="11" r="7.5"/>
+              <line x1="20.5" y1="20.5" x2="16.4" y2="16.4"/>
             </svg>
             <input
               type="text"
               id="catalogSearchInput"
               class="catalog-search-input"
-              placeholder="Buscar Ajo Morado, Ajo Colorado, cebolla, zanahoria..."
+              placeholder="Filtrar por variedad, aroma o temporada..."
               aria-label="Buscar en el catálogo oficial de productos"
             >
           </div>
-
-          <div class="catalog-category-pills" role="tablist">
-            <button class="cat-pill active" data-category="todos" role="tab">Todos los Cultivos</button>
-            <button class="cat-pill" data-category="ajos" role="tab">🧄 Ajos</button>
-            <button class="cat-pill" data-category="cebollas" role="tab">🧅 Cebollas</button>
-            <button class="cat-pill" data-category="zanahorias" role="tab">🥕 Zanahorias</button>
-          </div>
         </div>
 
-        <!-- Dynamic Product Grid rendered by main.js -->
+        <!-- Dynamic Editorial Product Grid -->
         <div class="catalog-grid" id="catalogGrid">
-          <!-- Injected dynamically by main.js -->
+          <!-- Injected by main.js -->
+        </div>
+
+        <!-- Agronomic Harvest Calendar Matrix (Data-driven Farm Minerals aesthetic) -->
+        <div class="harvest-calendar-block" data-reveal="up">
+          <div class="calendar-head">
+            <div>
+              <span class="mono-label accent-olive">CALENDARIO DE CAMPAÑA · MENDOZA</span>
+              <h3>Ventanas de Cosecha y Disponibilidad Estacional</h3>
+            </div>
+            <div class="calendar-legend">
+              <span class="legend-item"><i class="legend-swatch is-garlic"></i>Especialidad en Ajo</span>
+              <span class="legend-item"><i class="legend-swatch is-olive"></i>Cultivos Complementarios</span>
+            </div>
+          </div>
+
+          <div class="calendar-table-wrap">
+            <div class="calendar-grid">
+              <div class="cal-header-row">
+                <div class="cal-crop-col">CULTIVO</div>
+                <div class="cal-months-col">
+                  <span>ENE</span><span>FEB</span><span>MAR</span><span>ABR</span><span>MAY</span><span>JUN</span>
+                  <span>JUL</span><span>AGO</span><span>SEP</span><span>OCT</span><span>NOV</span><span>DIC</span>
+                </div>
+              </div>
+
+              <div class="cal-row">
+                <div class="cal-crop-col">
+                  <strong>Ajo Morado</strong>
+                  <span>Noviembre – Enero</span>
+                </div>
+                <div class="cal-months-col">
+                  <span class="m-cell is-active-garlic"></span><span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span>
+                  <span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span>
+                  <span class="m-cell"></span><span class="m-cell"></span><span class="m-cell is-active-garlic"></span><span class="m-cell is-active-garlic"></span>
+                </div>
+              </div>
+
+              <div class="cal-row">
+                <div class="cal-crop-col">
+                  <strong>Ajo Colorado</strong>
+                  <span>Enero – Febrero</span>
+                </div>
+                <div class="cal-months-col">
+                  <span class="m-cell is-active-garlic"></span><span class="m-cell is-active-garlic"></span><span class="m-cell"></span><span class="m-cell"></span>
+                  <span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span>
+                  <span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span>
+                </div>
+              </div>
+
+              <div class="cal-row">
+                <div class="cal-crop-col">
+                  <strong>Cebolla (Amarilla / Roja)</strong>
+                  <span>Enero – Abril</span>
+                </div>
+                <div class="cal-months-col">
+                  <span class="m-cell is-active-olive"></span><span class="m-cell is-active-olive"></span><span class="m-cell is-active-olive"></span><span class="m-cell is-active-olive"></span>
+                  <span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span>
+                  <span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span><span class="m-cell"></span>
+                </div>
+              </div>
+
+              <div class="cal-row">
+                <div class="cal-crop-col">
+                  <strong>Zanahoria de Campo</strong>
+                  <span>Escalonada de temporada</span>
+                </div>
+                <div class="cal-months-col">
+                  <span class="m-cell is-active-olive is-soft"></span><span class="m-cell is-active-olive is-soft"></span><span class="m-cell is-active-olive"></span><span class="m-cell is-active-olive"></span>
+                  <span class="m-cell is-active-olive"></span><span class="m-cell is-active-olive is-soft"></span><span class="m-cell"></span><span class="m-cell"></span>
+                  <span class="m-cell"></span><span class="m-cell is-active-olive is-soft"></span><span class="m-cell is-active-olive"></span><span class="m-cell is-active-olive"></span>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ========================================================================
-         GENETICS & PLANT HEALTH SECTION
+         06. NARRATIVE STAGE III — SCIENCE, LAB & SANIDAD (DEEP SOIL #181F10)
          ======================================================================== -->
-    <section class="section-padding lab-section" id="sanidad">
-      <div class="container lab-grid">
-        <div class="lab-content">
-          <span class="section-pretitle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M10 2v7.31"></path>
-              <path d="M14 9.3V2"></path>
-              <path d="M8.5 2h7"></path>
-              <path d="M14 9.3a6.5 6.5 0 1 1-4 0"></path>
-            </svg>
-            GENÉTICA Y SANIDAD SUPERIOR
-          </span>
-          <h2 class="section-title">Semillas 100% Libres de Virus</h2>
-          <p style="font-size: 1.05rem; color: var(--text-secondary); line-height: 1.7; margin-bottom: 1.5rem;">
-            Mediante trabajos continuos en laboratorios especializados garantizamos semillas <strong>100% libres de virus y enfermedades</strong>, resguardando la pureza genética, la uniformidad y el rendimiento agronómico de cada campaña.
-          </p>
-
-          <ul style="display: flex; flex-direction: column; gap: 0.9rem; font-size: 0.95rem; margin-bottom: 2rem;">
-            <li style="display: flex; align-items: flex-start; gap: 0.8rem;">
-              <span style="color: var(--color-primary-light); font-weight: bold; font-size: 1.2rem;">✔</span>
-              <div>
-                <strong>Aislamiento y saneamiento meristemático:</strong> Cultivo in vitro que regenera plantas madre libres de fitopatógenos.
-              </div>
-            </li>
-            <li style="display: flex; align-items: flex-start; gap: 0.8rem;">
-              <span style="color: var(--color-primary-light); font-weight: bold; font-size: 1.2rem;">✔</span>
-              <div>
-                <strong>Multiplicación bajo control sanitario:</strong> Cuidado estricto en cada etapa de reproducción para evitar la presencia de vectores.
-              </div>
-            </li>
-            <li style="display: flex; align-items: flex-start; gap: 0.8rem;">
-              <span style="color: var(--color-primary-light); font-weight: bold; font-size: 1.2rem;">✔</span>
-              <div>
-                <strong>Secado y curado cuidadoso:</strong> El secado natural de nuestros productos permite el cierre natural de las túnicas, cuidando temperatura y humedad.
-              </div>
-            </li>
-          </ul>
-
-          <a href="#contacto" class="btn btn-primary">
-            Consultar sobre Producción y Sanidad
-          </a>
-        </div>
-
-        <div class="lab-images-collage">
-          <div class="lab-img-card featured">
-            <img src="assets/images/lab-instalacion.jpg" alt="Plantines de ajo con riego localizado en cultivo controlado" loading="lazy">
-          </div>
-          <div class="lab-img-card">
-            <img src="assets/images/lab-invernadero.jpg" alt="Lotes de multiplicación sanitaria en invernadero" loading="lazy">
-          </div>
-          <div class="lab-img-card">
-            <img src="assets/images/lab-semillas.jpg" alt="Propagación in vitro de semillas libres de virus en laboratorio" loading="lazy">
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         DEDICATED PHOTO GALLERY — FINCAS, MONTAÑA Y LABORES EN CAMPO
-         ======================================================================== -->
-    <section class="section-padding gallery-section" id="galeria">
+    <section class="section-editorial canvas-dark" id="sanidad">
       <div class="container">
-        <div class="section-header">
-          <span class="section-pretitle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
-              <circle cx="8.5" cy="8.5" r="1.5"></circle>
-              <polyline points="21 15 16 10 5 21"></polyline>
-            </svg>
-            GALERÍA DE FOTOS — AGROPETTINA
-          </span>
-          <h2 class="section-title">Fincas, Montaña y Labores en Campo</h2>
-          <p class="section-subtitle">
-            Un recorrido fotográfico real por nuestras fincas en el Valle de Uco, los paisajes cordilleranos y las labores agrícolas de cada campaña.
+        <div class="section-head-split" data-reveal="up">
+          <div>
+            <span class="section-index on-dark">[ 04 — GENÉTICA Y SANIDAD ]</span>
+            <h2 class="display-title on-dark">
+              Semillas 100%<br>
+              libres de virus.
+            </h2>
+          </div>
+          <p class="section-head-desc on-dark">
+            Mediante trabajos continuos en laboratorios especializados y multiplicación controlada, protegemos la pureza genética y el rendimiento agronómico desde el meristema hasta la cosecha.
+          </p>
+        </div>
+
+        <!-- Interactive 3-Stage Science Showcase -->
+        <div class="lab-architecture-grid">
+          <div class="lab-steps-col" role="tablist" aria-label="Etapas de sanidad vegetal">
+            <button type="button" class="lab-step-card is-active" data-lab-step="0" role="tab" aria-selected="true">
+              <div class="lab-step-meta">
+                <span class="mono-index">ETAPA 01</span>
+                <span class="mono-tag">LABORATORIO IN VITRO</span>
+              </div>
+              <h3>Aislamiento y Saneamiento Meristemático</h3>
+              <p>Propagación in vitro en laboratorios especializados que regenera plantas madre completamente libres de virus y fitopatógenos, garantizando base genética limpia.</p>
+            </button>
+
+            <button type="button" class="lab-step-card" data-lab-step="1" role="tab" aria-selected="false">
+              <div class="lab-step-meta">
+                <span class="mono-index">ETAPA 02</span>
+                <span class="mono-tag">INVERNADERO PROTEGIDO</span>
+              </div>
+              <h3>Multiplicación Bajo Control Sanitario</h3>
+              <p>Lotes de multiplicación en invernaderos cerrados que impiden el ingreso de vectores, asegurando el vigor inicial y la trazabilidad sanitaria de cada semilla.</p>
+            </button>
+
+            <button type="button" class="lab-step-card" data-lab-step="2" role="tab" aria-selected="false">
+              <div class="lab-step-meta">
+                <span class="mono-index">ETAPA 03</span>
+                <span class="mono-tag">CAMPO Y CURADO NATURAL</span>
+              </div>
+              <h3>Riego Localizado y Secado Tradicional</h3>
+              <p>Manejo agronómico de precisión en el Valle de Uco seguido de secado natural que permite el cierre perfecto de las túnicas cuidando temperatura y humedad.</p>
+            </button>
+
+            <div class="lab-cta-wrap">
+              <a href="#contacto" class="btn-kinetic btn-lime">
+                <span class="btn-label">Consultar sobre Producción y Sanidad</span>
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lab-visual-col">
+            <div class="lab-featured-frame">
+              <div class="lab-frame-hud">
+                <span class="mono-label" id="labHudIndex">PROTOCOLO 01 / 03</span>
+                <span class="mono-label accent-lime" id="labHudStatus">● CONTROL SANITARIO ACTIVO</span>
+              </div>
+              <div class="lab-frame-img-wrap">
+                <img
+                  src="assets/images/lab-semillas.jpg"
+                  alt="Propagación in vitro de semillas libres de virus en laboratorio"
+                  id="labMainImg"
+                >
+              </div>
+              <div class="lab-frame-caption">
+                <span class="mono-label" id="labCaptionTitle">PROPAGACIÓN IN VITRO</span>
+                <p id="labCaptionText">Frascos de cultivo meristemático que certifican material vegetal 100% libre de virus antes de pasar a invernadero.</p>
+              </div>
+            </div>
+
+            <!-- 3-Thumbnail Direct Switcher Strip -->
+            <div class="lab-thumb-strip">
+              <button type="button" class="lab-thumb is-active" data-lab-step="0" aria-label="Ver Etapa 01: Laboratorio in vitro">
+                <img src="assets/images/lab-semillas.jpg" alt="Laboratorio de semillas in vitro" loading="lazy">
+                <span class="mono-label">01 · IN VITRO</span>
+              </button>
+              <button type="button" class="lab-thumb" data-lab-step="1" aria-label="Ver Etapa 02: Invernadero">
+                <img src="assets/images/lab-invernadero.jpg" alt="Multiplicación sanitaria en invernadero" loading="lazy">
+                <span class="mono-label">02 · INVERNADERO</span>
+              </button>
+              <button type="button" class="lab-thumb" data-lab-step="2" aria-label="Ver Etapa 03: Cultivo en campo">
+                <img src="assets/images/lab-instalacion.jpg" alt="Plantines de ajo con riego localizado" loading="lazy">
+                <span class="mono-label">03 · CAMPO</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         07. NARRATIVE STAGE IV — PHOTO ARCHIVE & INSTAGRAM (MINERAL CANVAS #F4EDE6)
+         ======================================================================== -->
+    <section class="section-editorial canvas-light" id="galeria">
+      <div class="container">
+        <div class="section-head-split" data-reveal="up">
+          <div>
+            <span class="section-index">[ 05 — ARCHIVO DE CAMPO ]</span>
+            <h2 class="display-title">Fincas, Montaña y Labores Reales</h2>
+          </div>
+          <p class="section-head-desc">
+            Un registro fotográfico directo de nuestras fincas en el Valle de Uco, el desarrollo de los bulbos en campo y el trabajo diario de nuestro equipo.
           </p>
         </div>
 
         <!-- Gallery Filter Tabs -->
-        <div class="gallery-filter-bar" role="tablist">
-          <button class="cat-pill active" data-gallery-filter="todas" role="tab">Todas</button>
-          <button class="cat-pill" data-gallery-filter="fincas" role="tab">🏔️ Fincas y Montaña</button>
-          <button class="cat-pill" data-gallery-filter="cultivos" role="tab">🧄 Cultivos en Campo</button>
-          <button class="cat-pill" data-gallery-filter="labores" role="tab">🌱 Sanidad y Labores</button>
+        <div class="gallery-toolbar" role="tablist" aria-label="Filtrar galería de fotografías">
+          <button type="button" class="tab-btn is-active" data-gallery-filter="todas" role="tab">Todas</button>
+          <button type="button" class="tab-btn" data-gallery-filter="fincas" role="tab">Fincas y Montaña</button>
+          <button type="button" class="tab-btn" data-gallery-filter="cultivos" role="tab">Cultivos en Campo</button>
+          <button type="button" class="tab-btn" data-gallery-filter="labores" role="tab">Sanidad y Labores</button>
         </div>
 
-        <!-- Dynamic Gallery Grid rendered by main.js -->
+        <!-- Asymmetric Editorial Gallery Grid -->
         <div class="farm-gallery-grid" id="farmGalleryGrid">
-          <!-- Injected dynamically by main.js -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         INSTAGRAM OFFICIAL SECTION (@agropettina)
-         ======================================================================== -->
-    <section class="section-padding instagram-section" id="instagram">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-pretitle">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-            </svg>
-            DIRECTO DESDE NUESTRAS FINCAS
-          </span>
-          <h2 class="section-title">Seguinos en Instagram @agropettina</h2>
-          <p class="section-subtitle">
-            Día a día en la tierra: preparación del suelo, siembra, desarrollo de cultivos, cosechas frescas y el trabajo de nuestra gente en el Valle de Uco.
-          </p>
+          <!-- Rendered dynamically by main.js -->
         </div>
 
-        <!-- Instagram Profile Card Header -->
-        <div class="instagram-profile-card">
-          <div class="insta-user-info">
-            <div class="insta-avatar">
-              <img src="assets/images/agropettina-icon.png" alt="Logo oficial Agropettina">
-            </div>
-            <div>
-              <div class="insta-handle-row">
-                <span class="insta-handle">agropettina</span>
-                <svg class="insta-verified-badge" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
-                </svg>
+        <!-- Refined Editorial Social / Instagram Band -->
+        <div class="social-editorial-band" id="instagram" data-reveal="up">
+          <div class="social-band-header">
+            <div class="social-identity">
+              <div class="social-avatar">
+                <img src="assets/images/agropettina-icon.png" alt="Agropettina" width="48" height="48">
               </div>
-              <p class="insta-bio">
-                <strong>Agropettina</strong> • Empresa Productora<br>
-                Cultivar la tierra, impulsar el desarrollo. 🌱
-              </p>
-              <div class="insta-stats-row">
-                <span><strong>Valle de Uco</strong>, Mendoza</span>
-                <span>• Producción Primaria</span>
+              <div>
+                <div class="social-handle-line">
+                  <span class="mono-label accent-olive">BITÁCORA DE FINCA</span>
+                  <span class="meta-divider">·</span>
+                  <span class="mono-label">@AGROPETTINA</span>
+                </div>
+                <h3>Seguí cada campaña desde la tierra</h3>
               </div>
             </div>
-          </div>
 
-          <div style="display: flex; gap: 0.8rem; flex-wrap: wrap;">
-            <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" class="btn-instagram">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-              </svg>
-              Seguir en Instagram
-            </a>
-            <a href="https://www.linkedin.com/company/agropettina-sas" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">
-              LinkedIn ↗
-            </a>
-          </div>
-        </div>
-
-        <!-- 4 Real Photo Cards linking to official @agropettina Instagram -->
-        <div class="instagram-grid">
-          <div class="insta-card" onclick="window.open('https://www.instagram.com/agropettina/', '_blank')">
-            <span class="insta-card-badge">🧄 AJO MORADO</span>
-            <img src="assets/images/ajo-morado-11.jpg" alt="Ajo Morado recién cosechado en finca del Valle de Uco" loading="lazy">
-            <div class="insta-card-overlay">
-              <p class="insta-card-caption">Cosecha de Ajo Morado en nuestras fincas del Valle de Uco: color vibrante y sanidad en campo.</p>
-            </div>
-          </div>
-
-          <div class="insta-card" onclick="window.open('https://www.instagram.com/agropettina/', '_blank')">
-            <span class="insta-card-badge">✨ AJO COLORADO</span>
-            <img src="assets/images/ajo-colorado-12.jpg" alt="Cabezas de Ajo Colorado cultivado en Agropettina" loading="lazy">
-            <div class="insta-card-overlay">
-              <p class="insta-card-caption">Ajo Colorado de piel rojiza intensa y gran expresión aromática cuyana.</p>
-            </div>
-          </div>
-
-          <div class="insta-card" onclick="window.open('https://www.instagram.com/agropettina/', '_blank')">
-            <span class="insta-card-badge">🌱 CULTIVO EN CAMPO</span>
-            <img src="assets/images/lab-instalacion.jpg" alt="Crecimiento vigoroso de plantas de ajo con riego localizado" loading="lazy">
-            <div class="insta-card-overlay">
-              <p class="insta-card-caption">Seguimiento agronómico diario y cuidado del cultivo desde los primeros brotes.</p>
-            </div>
-          </div>
-
-          <div class="insta-card" onclick="window.open('https://www.instagram.com/agropettina/', '_blank')">
-            <span class="insta-card-badge">🔬 SANIDAD 100%</span>
-            <img src="assets/images/lab-semillas.jpg" alt="Control de semillas libres de virus en laboratorio" loading="lazy">
-            <div class="insta-card-overlay">
-              <p class="insta-card-caption">Semillas 100% libres de virus respaldadas por trabajos en laboratorios especializados.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         DIRECT EXPORT QUOTATION REDIRECTION BANNER (BIO CUYO EXPORTACIONES S.A.)
-         ======================================================================== -->
-    <section class="section-padding biocuyo-redirect-section" id="exportacion-redirect">
-      <div class="container">
-        <div class="biocuyo-redirect-card">
-          <div class="biocuyo-redirect-content">
-            <span class="section-pretitle" style="color: #8ee6b1;">
-              COTIZACIONES DE EXPORTACIÓN
-            </span>
-            <h2 class="biocuyo-redirect-title">
-              ¿Buscás cotizar para exportación?
-            </h2>
-            <p class="biocuyo-redirect-desc">
-              <strong>Agropettina</strong> se dedica exclusivamente a la producción primaria y al mercado interno. Todas las cotizaciones y operaciones de exportación se gestionan directamente a través de nuestra empresa aliada <strong>Bio Cuyo Exportaciones S.A.</strong>
-            </p>
-            <div class="biocuyo-redirect-actions">
-              <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn btn-primary btn-lg">
-                <span>Cotizar en Bio Cuyo Exportaciones S.A.</span>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
-                  <polyline points="15 3 21 3 21 9"></polyline>
-                  <line x1="10" y1="14" x2="21" y2="3"></line>
-                </svg>
+            <div class="social-actions">
+              <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" class="btn-kinetic btn-olive btn-sm">
+                <span class="btn-label">Instagram @agropettina</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
               </a>
-              <a href="#contacto" class="btn btn-secondary btn-lg biocuyo-redirect-secondary">
-                Consultas por Mercado Interno
+              <a href="https://www.linkedin.com/company/agropettina-sas" target="_blank" rel="noopener" class="btn-kinetic btn-outline-dark btn-sm">
+                <span class="btn-label">LinkedIn</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
-          <div class="biocuyo-redirect-brand">
-            <img src="assets/images/biocuyo-logo.png" alt="Bio Cuyo Exportaciones S.A." class="biocuyo-redirect-logo">
-            <span class="biocuyo-redirect-caption">Comercio exterior desde 2018 • México, Australia, Brasil, Canadá, España y otros</span>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- ========================================================================
-         FAQ ACCORDION
-         ======================================================================== -->
-    <section class="section-padding faq-section" id="faq">
-      <div class="container container-narrow">
-        <div class="section-header">
-          <span class="section-pretitle">PREGUNTAS FRECUENTES</span>
-          <h2 class="section-title">Sobre Nuestra Producción y Alianza</h2>
-          <p class="section-subtitle">
-            Información clave sobre nuestros cultivos, sanidad vegetal y canales comerciales.
-          </p>
-        </div>
-
-        <div class="faq-container">
-          <div class="faq-item active">
-            <button class="faq-question">
-              <span>¿Qué relación une a Agropettina con Bio Cuyo Exportaciones S.A.?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                <strong>Agropettina</strong> y <strong>Bio Cuyo Exportaciones S.A.</strong> forman parte del mismo grupo productor y familiar. Agropettina se dedica exclusivamente a la producción primaria y al mercado interno en el Valle de Uco, con más de 35 años de experiencia produciendo; mientras que Bio Cuyo Exportaciones S.A. no produce, sino que desde 2018 lleva nuestra calidad a mercados internacionales como México, Australia, Brasil, Canadá, España y otros.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>¿Qué cultivos y variedades producen en Agropettina?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Somos productores especializados principalmente en el cultivo de ajo, con nuestras dos variedades insignia adaptadas al terruño de Mendoza: <strong>Ajo Morado</strong> y <strong>Ajo Colorado</strong>. Además, producimos <strong>cebolla</strong> y <strong>zanahoria</strong>.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>¿Cómo garantizan la sanidad y el curado de los cultivos?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Garantizamos semillas 100% libres de virus mediante trabajos en laboratorios especializados y controles sanitarios continuos. En postcosecha, el secado natural de nuestros productos permite el cierre natural de las túnicas, evitando la deshidratación prematura y cuidando en todo momento la temperatura y la humedad.
-              </p>
-            </div>
-          </div>
-
-          <div class="faq-item">
-            <button class="faq-question">
-              <span>¿Cómo solicito una cotización de exportación o una consulta para mercado interno?</span>
-              <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="6 9 12 15 18 9"></polyline>
-              </svg>
-            </button>
-            <div class="faq-answer">
-              <p>
-                Para consultas sobre producción primaria y mercado interno podés escribirnos directamente desde nuestro formulario de contacto o por WhatsApp. Si deseás cotizar operaciones de exportación, debés dirigirte directamente al sitio oficial de <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" style="color: var(--color-primary-light); font-weight: 600; text-decoration: underline;">Bio Cuyo Exportaciones S.A.</a>
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================================
-         CONTACT SECTION (NO INDIVIDUAL STAFF EMAILS — INTERNAL FORM + WHATSAPP)
-         ======================================================================== -->
-    <section class="section-padding contact-section" id="contacto">
-      <div class="container contact-grid">
-        <!-- Contact Info & Direct Channels -->
-        <div class="contact-info-card">
-          <span class="section-pretitle">CONTACTO — MERCADO INTERNO Y PRODUCCIÓN</span>
-          <h2 style="font-family: var(--font-display); font-size: 2rem; font-weight: 800; margin-bottom: 1.2rem; color: var(--text-primary);">
-            Agropettina S.A.S.
-          </h2>
-          <p style="font-size: 0.95rem; color: var(--text-secondary); line-height: 1.65; margin-bottom: 2rem;">
-            Atendemos consultas de producción primaria, mercado interno y visitas técnicas a nuestras fincas en el Valle de Uco, Mendoza. Escribinos mediante el formulario interno o por acceso directo a WhatsApp.
-          </p>
-
-          <div class="contact-method-item">
-            <div class="contact-method-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                <circle cx="12" cy="10" r="3"></circle>
-              </svg>
-            </div>
-            <div class="contact-method-text">
-              <h4>Fincas de Producción</h4>
-              <p>Valle de Uco, Mendoza, Argentina</p>
-            </div>
-          </div>
-
-          <div class="contact-method-item">
-            <div class="contact-method-icon whatsapp-icon-box">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
-              </svg>
-            </div>
-            <div class="contact-method-text">
-              <h4>WhatsApp Directo</h4>
-              <p><a href="https://wa.me/5492610000000?text=Hola%20Agropettina,%20deseo%20realizar%20una%20consulta%20sobre%20producci%C3%B3n%20y%20mercado%20interno." target="_blank" rel="noopener">Iniciar conversación por WhatsApp ↗</a></p>
-            </div>
-          </div>
-
-          <div class="contact-method-item">
-            <div class="contact-method-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-              </svg>
-            </div>
-            <div class="contact-method-text">
-              <h4>Instagram Oficial</h4>
-              <p><a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener">@agropettina (Seguinos)</a></p>
-            </div>
-          </div>
-
-          <div class="contact-method-item">
-            <div class="contact-method-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
-                <rect x="2" y="9" width="4" height="12"></rect>
-                <circle cx="4" cy="4" r="2"></circle>
-              </svg>
-            </div>
-            <div class="contact-method-text">
-              <h4>LinkedIn Corporativo</h4>
-              <p><a href="https://www.linkedin.com/company/agropettina-sas" target="_blank" rel="noopener">linkedin.com/company/agropettina-sas</a></p>
-            </div>
-          </div>
-
-          <div class="contact-whatsapp-cta-box">
-            <a
-              href="https://wa.me/5492610000000?text=Hola%20Agropettina,%20deseo%20realizar%20una%20consulta%20sobre%20producci%C3%B3n%20y%20mercado%20interno."
-              target="_blank"
-              rel="noopener"
-              class="btn btn-whatsapp"
-              style="width: 100%; margin-bottom: 0.75rem;"
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981z"/>
-              </svg>
-              Escribir por WhatsApp
+          <div class="social-quad-grid">
+            <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" class="social-frame">
+              <img src="assets/images/ajo-morado-11.jpg" alt="Cosecha de Ajo Morado en finca del Valle de Uco" loading="lazy">
+              <div class="social-frame-meta">
+                <span class="mono-label">01 · AJO MORADO</span>
+                <p>Cosecha temprana en nuestras fincas del Valle de Uco.</p>
+              </div>
             </a>
-            <p class="contact-export-note">
-              ¿Consultás por exportación? <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener">Ir a Bio Cuyo Exportaciones S.A. ↗</a>
-            </p>
+
+            <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" class="social-frame">
+              <img src="assets/images/ajo-colorado-12.jpg" alt="Selección de Ajo Colorado en finca" loading="lazy">
+              <div class="social-frame-meta">
+                <span class="mono-label">02 · AJO COLORADO</span>
+                <p>Piel rojiza intensa y carácter aromático mendocino.</p>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" class="social-frame">
+              <img src="assets/images/ajo-colorado-10.jpg" alt="Estructura interna de Ajo Colorado" loading="lazy">
+              <div class="social-frame-meta">
+                <span class="mono-label">03 · SELECCIÓN</span>
+                <p>Dientes compactos y sanidad controlada lote por lote.</p>
+              </div>
+            </a>
+
+            <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" class="social-frame">
+              <img src="assets/images/lab-semillas.jpg" alt="Control de semillas libres de virus en laboratorio" loading="lazy">
+              <div class="social-frame-meta">
+                <span class="mono-label">04 · SANIDAD 100%</span>
+                <p>Propagación in vitro que resguarda cada campaña.</p>
+              </div>
+            </a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <!-- Internal Contact Form (Domestic Market & Primary Production) -->
-        <div class="contact-form-card">
-          <h3 style="font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">
-            Envíanos tu Consulta
-          </h3>
-          <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
-            Completá el formulario para consultas de mercado interno o producción primaria.
-          </p>
-          <form id="contactForm">
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="contactName">Nombre y Apellido *</label>
-                <input type="text" id="contactName" class="form-control" required placeholder="Tu nombre">
-              </div>
-              <div class="form-group">
-                <label class="form-label" for="contactCompany">Empresa / Razón Social</label>
-                <input type="text" id="contactCompany" class="form-control" placeholder="Nombre de la empresa">
-              </div>
+    <!-- ========================================================================
+         08. EXPORT ALLIANCE FEATURE BAND (BIO CUYO EXPORTACIONES S.A.)
+         ======================================================================== -->
+    <section class="export-banner-section" id="exportacion-redirect">
+      <div class="container">
+        <div class="export-banner-grid" data-reveal="up">
+          <div class="export-banner-copy">
+            <div class="export-eyebrow">
+              <span class="live-dot"></span>
+              <span class="mono-label">COMERCIO EXTERIOR · DESDE 2018</span>
+            </div>
+            <h2 class="export-title">¿Buscás cotizar para exportación?</h2>
+            <p class="export-desc">
+              <strong>Agropettina</strong> se dedica exclusivamente a la producción primaria y al mercado interno. Todas las cotizaciones y embarques internacionales se gestionan directamente a través de nuestra empresa aliada <strong>Bio Cuyo Exportaciones S.A.</strong>
+            </p>
+
+            <div class="export-markets">
+              <span class="market-chip">MÉXICO</span>
+              <span class="market-chip">AUSTRALIA</span>
+              <span class="market-chip">BRASIL</span>
+              <span class="market-chip">CANADÁ</span>
+              <span class="market-chip">ESPAÑA</span>
+              <span class="market-chip">+ OTROS DESTINOS</span>
             </div>
 
-            <div class="form-row">
-              <div class="form-group">
-                <label class="form-label" for="contactEmail">Correo Electrónico *</label>
-                <input type="email" id="contactEmail" class="form-control" required placeholder="tu@empresa.com">
+            <div class="export-actions">
+              <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn-kinetic btn-lime">
+                <span class="btn-label">Cotizar en Bio Cuyo Exportaciones S.A.</span>
+                <span class="btn-arrow" aria-hidden="true">↗</span>
+              </a>
+              <a href="#contacto" class="btn-kinetic btn-ghost-light">
+                <span class="btn-label">Consultas Mercado Interno</span>
+                <span class="btn-arrow" aria-hidden="true">↓</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="export-banner-brand">
+            <div class="export-brand-card">
+              <span class="mono-label">CANAL EXPORTADOR OFICIAL</span>
+              <img src="assets/images/biocuyo-logo.png" alt="Bio Cuyo Exportaciones S.A." class="export-logo-white" width="240" height="102">
+              <p>Grupo productor y familiar unificado desde el Valle de Uco hacia el mundo.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         09. FAQ — ARCHITECTURAL SWISS ACCORDION (MINERAL CANVAS #F4EDE6)
+         ======================================================================== -->
+    <section class="section-editorial canvas-light" id="faq">
+      <div class="container">
+        <div class="editorial-split">
+          <div class="editorial-rail">
+            <div class="sticky-rail-content">
+              <span class="section-index">[ 06 — CONSULTAS CLAVE ]</span>
+              <h2 class="rail-heading">Preguntas Frecuentes</h2>
+              <p class="rail-note">
+                Información directa sobre nuestra producción primaria, sanidad de semillas y canales comerciales.
+              </p>
+            </div>
+          </div>
+
+          <div class="editorial-body">
+            <div class="faq-list">
+              <div class="faq-item active">
+                <button type="button" class="faq-question" aria-expanded="true">
+                  <span class="faq-q-index">01</span>
+                  <span class="faq-q-text">¿Qué relación une a Agropettina con Bio Cuyo Exportaciones S.A.?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true"></span>
+                </button>
+                <div class="faq-answer">
+                  <div class="faq-answer-inner">
+                    <p>
+                      <strong>Agropettina</strong> y <strong>Bio Cuyo Exportaciones S.A.</strong> forman parte del mismo grupo productor y familiar. Agropettina se dedica exclusivamente a la producción primaria y al mercado interno en el Valle de Uco, con más de 35 años de experiencia produciendo; mientras que Bio Cuyo Exportaciones S.A. no produce, sino que desde 2018 lleva nuestra calidad a mercados internacionales como México, Australia, Brasil, Canadá, España y otros.
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div class="form-group">
-                <label class="form-label" for="contactPhone">Teléfono / WhatsApp *</label>
-                <input type="tel" id="contactPhone" class="form-control" required placeholder="+54 9 ...">
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span class="faq-q-index">02</span>
+                  <span class="faq-q-text">¿Qué cultivos y variedades producen en Agropettina?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true"></span>
+                </button>
+                <div class="faq-answer">
+                  <div class="faq-answer-inner">
+                    <p>
+                      Somos productores especializados principalmente en el cultivo de ajo, con nuestras dos variedades insignia adaptadas al terruño de Mendoza: <strong>Ajo Morado</strong> y <strong>Ajo Colorado</strong>. Además, producimos <strong>cebolla</strong> y <strong>zanahoria</strong>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span class="faq-q-index">03</span>
+                  <span class="faq-q-text">¿Cómo garantizan la sanidad y el curado de los cultivos?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true"></span>
+                </button>
+                <div class="faq-answer">
+                  <div class="faq-answer-inner">
+                    <p>
+                      Garantizamos semillas 100% libres de virus mediante trabajos en laboratorios especializados y controles sanitarios continuos. En postcosecha, el secado natural de nuestros productos permite el cierre natural de las túnicas, evitando la deshidratación prematura y cuidando en todo momento la temperatura y la humedad.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="faq-item">
+                <button type="button" class="faq-question" aria-expanded="false">
+                  <span class="faq-q-index">04</span>
+                  <span class="faq-q-text">¿Cómo solicito una cotización de exportación o una consulta para mercado interno?</span>
+                  <span class="faq-toggle-icon" aria-hidden="true"></span>
+                </button>
+                <div class="faq-answer">
+                  <div class="faq-answer-inner">
+                    <p>
+                      Para consultas sobre producción primaria y mercado interno podés escribirnos directamente desde nuestro formulario de contacto o por WhatsApp. Si deseás cotizar operaciones de exportación, debés dirigirte al sitio oficial de <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="inline-editorial-link">Bio Cuyo Exportaciones S.A. ↗</a>
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-            <div class="form-group">
-              <label class="form-label" for="contactSubject">Cultivo o Motivo de Consulta:</label>
-              <select id="contactSubject" class="form-control">
-                <option value="ajo-morado">Ajo Morado</option>
-                <option value="ajo-colorado">Ajo Colorado</option>
-                <option value="cebolla">Cebolla</option>
-                <option value="zanahoria">Zanahoria</option>
-                <option value="mercado-interno">Mercado Interno / Consultas Generales</option>
-              </select>
+    <!-- ========================================================================
+         10. CONTACT SECTION — MINERAL STONE BAND (#EBE2D7)
+         ======================================================================== -->
+    <section class="section-editorial canvas-stone" id="contacto">
+      <div class="container">
+        <div class="contact-editorial-grid">
+          <div class="contact-directory" data-reveal="up">
+            <span class="section-index">[ 07 — CONTACTO DIRECTO ]</span>
+            <h2 class="display-title">Hablemos de producción y mercado interno.</h2>
+            <p class="contact-lead">
+              Atendemos consultas sobre producción primaria, mercado interno y visitas técnicas a nuestras fincas en el Valle de Uco, Mendoza.
+            </p>
+
+            <div class="directory-rows">
+              <div class="directory-row">
+                <span class="mono-label">UBICACIÓN</span>
+                <span class="directory-val">Valle de Uco, Mendoza, Argentina</span>
+              </div>
+              <div class="directory-row">
+                <span class="mono-label">WHATSAPP</span>
+                <a href="https://wa.me/5492610000000?text=Hola%20Agropettina,%20deseo%20realizar%20una%20consulta%20sobre%20producci%C3%B3n%20y%20mercado%20interno." target="_blank" rel="noopener" class="directory-link">
+                  Iniciar conversación directa ↗
+                </a>
+              </div>
+              <div class="directory-row">
+                <span class="mono-label">INSTAGRAM</span>
+                <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" class="directory-link">
+                  @agropettina ↗
+                </a>
+              </div>
+              <div class="directory-row">
+                <span class="mono-label">LINKEDIN</span>
+                <a href="https://www.linkedin.com/company/agropettina-sas" target="_blank" rel="noopener" class="directory-link">
+                  Agropettina S.A.S. ↗
+                </a>
+              </div>
+              <div class="directory-row">
+                <span class="mono-label">EXPORTACIÓN</span>
+                <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="directory-link accent-olive">
+                  Bio Cuyo Exportaciones S.A. ↗
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-form-panel" data-reveal="up" data-delay="120">
+            <div class="form-panel-head">
+              <span class="mono-label">FORMULARIO INTERNO</span>
+              <h3>Enviar Consulta</h3>
             </div>
 
-            <div class="form-group">
-              <label class="form-label" for="contactMessage">Detalle de tu consulta *</label>
-              <textarea id="contactMessage" class="form-control" rows="4" required placeholder="Contanos qué variedad o consulta necesitás coordinar..."></textarea>
-            </div>
+            <form id="contactForm" class="editorial-form">
+              <div class="form-two-col">
+                <div class="form-field">
+                  <label for="contactName">Nombre y Apellido *</label>
+                  <input type="text" id="contactName" required placeholder="Tu nombre completo">
+                </div>
+                <div class="form-field">
+                  <label for="contactCompany">Empresa / Razón Social</label>
+                  <input type="text" id="contactCompany" placeholder="Nombre de tu empresa">
+                </div>
+              </div>
 
-            <button type="submit" class="btn btn-primary" style="width: 100%;">
-              Enviar Consulta
-            </button>
-          </form>
+              <div class="form-two-col">
+                <div class="form-field">
+                  <label for="contactEmail">Correo Electrónico *</label>
+                  <input type="email" id="contactEmail" required placeholder="tu@empresa.com">
+                </div>
+                <div class="form-field">
+                  <label for="contactPhone">Teléfono / WhatsApp *</label>
+                  <input type="tel" id="contactPhone" required placeholder="+54 9 261 ...">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="contactSubject">Cultivo o Motivo de Consulta</label>
+                <select id="contactSubject">
+                  <option value="ajo-morado">Ajo Morado</option>
+                  <option value="ajo-colorado">Ajo Colorado</option>
+                  <option value="cebolla">Cebolla (Amarilla y Roja)</option>
+                  <option value="zanahoria">Zanahoria</option>
+                  <option value="mercado-interno">Mercado Interno / Consultas Generales</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="contactMessage">Detalle de tu consulta *</label>
+                <textarea id="contactMessage" rows="4" required placeholder="Contanos qué variedad o requerimiento necesitás coordinar..."></textarea>
+              </div>
+
+              <div class="form-submit-row">
+                <button type="submit" class="btn-kinetic btn-olive btn-full">
+                  <span class="btn-label">Enviar Consulta a Agropettina</span>
+                  <span class="btn-arrow" aria-hidden="true">→</span>
+                </button>
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <!-- ========================================================================
-       MODAL - PRODUCT DETAIL (AGRONOMIC SHEET — NO LOGISTICS)
+       11. FOOTER — MONUMENTAL DEEP SOIL SIGN-OFF (#181F10)
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top-grid">
+        <div class="footer-brand-col">
+          <a href="#inicio" class="footer-logo-link" aria-label="Agropettina Inicio">
+            <img src="assets/images/agropettina-logo-light.png" alt="Agropettina - Calidad en Producción" width="168" height="106">
+          </a>
+          <p class="footer-statement">
+            Empresa productora agropecuaria enfocada en producción primaria y mercado interno en el Valle de Uco, Mendoza. Más de 35 años produciendo junto al grupo familiar Bio Cuyo Exportaciones S.A.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono-label footer-col-title">CULTIVOS</span>
+          <ul class="footer-nav-list">
+            <li><a href="#catalogo">Ajo Morado</a></li>
+            <li><a href="#catalogo">Ajo Colorado</a></li>
+            <li><a href="#catalogo">Cebolla</a></li>
+            <li><a href="#catalogo">Zanahoria</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono-label footer-col-title">NAVEGACIÓN</span>
+          <ul class="footer-nav-list">
+            <li><a href="#nosotros">El Origen</a></li>
+            <li><a href="#variedades">Especialidad</a></li>
+            <li><a href="#sanidad">Genética y Sanidad</a></li>
+            <li><a href="#galeria">Archivo de Campo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <span class="mono-label footer-col-title">CANALES</span>
+          <ul class="footer-nav-list">
+            <li><a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener">Bio Cuyo Exportaciones ↗</a></li>
+            <li><a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener">Instagram @agropettina ↗</a></li>
+            <li><a href="https://www.linkedin.com/company/agropettina-sas" target="_blank" rel="noopener">LinkedIn Corporativo ↗</a></li>
+            <li><a href="https://wa.me/5492610000000?text=Hola%20Agropettina,%20deseo%20realizar%20una%20consulta." target="_blank" rel="noopener">WhatsApp Directo ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Monumental Architectural Wordmark -->
+      <div class="footer-monumental-mark" aria-hidden="true">
+        AGROPETTINA
+      </div>
+
+      <div class="footer-legal-bar">
+        <span>© 2026 AGROPETTINA S.A.S. — CALIDAD EN PRODUCCIÓN.</span>
+        <span>VALLE DE UCO, MENDOZA · 33°35'S 69°08'W</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL — PRODUCT AGRONOMIC SHEET
        ======================================================================== -->
   <div class="modal-overlay" id="productDetailModal" role="dialog" aria-modal="true" aria-labelledby="modalProductTitle">
-    <div class="modal-card">
-      <button class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ventana">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
+    <div class="modal-sheet">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Cerrar ficha agronómica">
+        <span class="mono-label">CERRAR</span>
+        <span aria-hidden="true">✕</span>
       </button>
 
-      <div class="modal-content-grid">
-        <div class="modal-image-holder" id="modalImageHolder">
+      <div class="modal-sheet-grid">
+        <div class="modal-media-pane" id="modalImageHolder">
           <img id="modalProductImg" src="" alt="Detalle de producto">
         </div>
-        <div class="modal-body">
-          <span class="badge badge-green" id="modalProductCategory" style="margin-bottom: 0.8rem; align-self: flex-start;">Categoría</span>
-          <h2 id="modalProductTitle" style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.6rem;">Nombre del Producto</h2>
-          <p id="modalProductDesc" style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 1.2rem;">Descripción detallada.</p>
 
-          <table class="modal-specs-table">
+        <div class="modal-data-pane">
+          <span class="mono-label accent-olive" id="modalProductCategory">CATEGORÍA</span>
+          <h2 id="modalProductTitle">Nombre del Producto</h2>
+          <p id="modalProductDesc" class="modal-lead-desc">Descripción detallada.</p>
+
+          <table class="specs-table">
             <tbody id="modalSpecsList">
               <!-- Populated by JS -->
             </tbody>
           </table>
 
-          <div style="margin-top: auto; display: flex; gap: 0.8rem; flex-wrap: wrap;">
-            <a href="#contacto" class="btn btn-secondary btn-sm" id="modalContactBtn" style="flex: 1;">
-              Consultar Mercado Interno
+          <div class="modal-actions-row">
+            <a href="#contacto" class="btn-kinetic btn-outline-dark btn-sm" id="modalContactBtn">
+              <span class="btn-label">Consultar Mercado Interno</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
             </a>
-            <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn btn-primary btn-sm" id="modalBioCuyoBtn" style="flex: 1;">
-              <span>Cotizar en Bio Cuyo ↗</span>
+            <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn-kinetic btn-olive btn-sm" id="modalBioCuyoBtn">
+              <span class="btn-label">Cotizar en Bio Cuyo</span>
+              <span class="btn-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
@@ -899,115 +1145,40 @@
   </div>
 
   <!-- ========================================================================
-       MODAL - PHOTO GALLERY LIGHTBOX
+       MODAL — EDITORIAL GALLERY LIGHTBOX
        ======================================================================== -->
   <div class="modal-overlay" id="galleryLightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-    <div class="lightbox-card">
-      <button class="modal-close-btn" id="lightboxCloseBtn" aria-label="Cerrar imagen">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-      </button>
-      <div class="lightbox-img-wrap">
+    <div class="lightbox-frame">
+      <div class="lightbox-topbar">
+        <span class="mono-label" id="lightboxCategory">ARCHIVO</span>
+        <div class="lightbox-controls">
+          <button type="button" class="lightbox-nav-btn" id="lightboxPrevBtn" aria-label="Imagen anterior">←</button>
+          <button type="button" class="lightbox-nav-btn" id="lightboxNextBtn" aria-label="Imagen siguiente">→</button>
+          <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Cerrar galería">CERRAR ✕</button>
+        </div>
+      </div>
+      <div class="lightbox-stage">
         <img id="lightboxImg" src="" alt="Fotografía de finca Agropettina">
       </div>
-      <div class="lightbox-caption-bar">
-        <span class="badge badge-green" id="lightboxCategory">Categoría</span>
+      <div class="lightbox-caption">
         <h3 id="lightboxTitle">Título</h3>
         <p id="lightboxCaption">Descripción</p>
       </div>
     </div>
   </div>
 
-  <!-- Floating WhatsApp Action -->
+  <!-- Minimalist Floating WhatsApp Pill -->
   <a
     href="https://wa.me/5492610000000?text=Hola%20Agropettina,%20deseo%20consultar%20sobre%20su%20producci%C3%B3n%20primaria%20y%20mercado%20interno."
     target="_blank"
     rel="noopener"
-    class="whatsapp-float-btn"
-    aria-label="Contactar por WhatsApp directamente con Agropettina"
-    title="Chatear por WhatsApp"
+    class="whatsapp-pill"
+    aria-label="Contactar por WhatsApp con Agropettina"
   >
-    <svg viewBox="0 0 24 24">
-      <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
-    </svg>
+    <span class="live-dot"></span>
+    <span class="mono-label">WHATSAPP</span>
+    <span aria-hidden="true">↗</span>
   </a>
-
-  <!-- ========================================================================
-       FOOTER
-       ======================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-grid">
-      <div class="footer-brand">
-        <a href="#inicio" class="brand-logo" aria-label="Agropettina Inicio">
-          <img src="assets/images/agropettina-logo-light.png" alt="Agropettina - Calidad en Producción" class="logo-official-png footer-logo-png" width="215" height="136">
-        </a>
-        <p class="footer-desc">
-          Empresa productora agropecuaria enfocada en producción primaria y mercado interno en el Valle de Uco, Mendoza. Productores especializados en Ajo Morado y Ajo Colorado, además de cebolla y zanahoria.
-        </p>
-        <div style="font-size: 0.85rem; color: #a5d6a7;">
-          Grupo productor y familiar junto a <strong>Bio Cuyo Exportaciones S.A.</strong> • Más de 35 años produciendo.
-        </div>
-      </div>
-
-      <div>
-        <h4 class="footer-heading">Nuestros Cultivos</h4>
-        <ul class="footer-links">
-          <li><a href="#catalogo">Ajo Morado</a></li>
-          <li><a href="#catalogo">Ajo Colorado</a></li>
-          <li><a href="#catalogo">Cebolla</a></li>
-          <li><a href="#catalogo">Zanahoria</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="footer-heading">Secciones</h4>
-        <ul class="footer-links">
-          <li><a href="#inicio">Inicio</a></li>
-          <li><a href="#nosotros">Valle de Uco</a></li>
-          <li><a href="#variedades">Nuestra Especialidad</a></li>
-          <li><a href="#sanidad">Genética y Sanidad</a></li>
-          <li><a href="#galeria">Galería de Fotos</a></li>
-          <li><a href="#contacto">Contacto</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h4 class="footer-heading">Redes y Cotizaciones</h4>
-        <p style="color: #9cb8a5; font-size: 0.9rem; margin-bottom: 0.8rem;">
-          Seguí las labores de campo y cosechas en nuestras redes:
-        </p>
-        <p style="margin-bottom: 0.5rem;">
-          <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" style="color: #ff9e80; font-weight: 600;">
-            📸 Instagram: @agropettina
-          </a>
-        </p>
-        <p style="margin-bottom: 0.5rem;">
-          <a href="https://www.linkedin.com/company/agropettina-sas" target="_blank" rel="noopener" style="color: #80d8ff; font-weight: 600;">
-            💼 LinkedIn: Agropettina SAS
-          </a>
-        </p>
-        <p style="margin-bottom: 1.2rem;">
-          <a href="https://wa.me/5492610000000?text=Hola%20Agropettina,%20deseo%20realizar%20una%20consulta." target="_blank" rel="noopener" style="color: #69f0ae; font-weight: 600;">
-            💬 WhatsApp Directo
-          </a>
-        </p>
-        <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" class="btn btn-primary btn-sm" style="width: 100%;">
-          Cotizar en Bio Cuyo ↗
-        </a>
-      </div>
-    </div>
-
-    <div class="container footer-bottom">
-      <p>&copy; 2026 Agropettina S.A.S. - Calidad en Producción. Todos los derechos reservados.</p>
-      <div style="display: flex; gap: 1.5rem; flex-wrap: wrap;">
-        <a href="https://biocuyoexportaciones.com.ar" target="_blank" rel="noopener" style="color: #9cb8a5;">Bio Cuyo Exportaciones S.A.</a>
-        <a href="https://www.instagram.com/agropettina/" target="_blank" rel="noopener" style="color: #9cb8a5;">Instagram Oficial</a>
-        <a href="https://www.linkedin.com/company/agropettina-sas" target="_blank" rel="noopener" style="color: #9cb8a5;">LinkedIn</a>
-      </div>
-    </div>
-  </footer>
 
   <!-- Scripts -->
   <script src="assets/js/main.js"></script>
