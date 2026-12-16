@@ -1,13 +1,17 @@
 /**
- * AGROPETINA - Modern Agricultural Platform Logic
- * Core JS: Catalog Filtering, Real-time Search, Quote Calculator, Theme Toggle, Modal & Animations
+ * AGROPETTINA - Primary Agricultural Production Platform Logic
+ * Core JS: Agronomic Catalog, Real-time Search, Farm Photo Gallery & Lightbox,
+ * Theme Toggle, Stats Counter, FAQ Accordion & Contact Form.
+ * Note: Export quotations redirect directly to Bio Cuyo Exportaciones S.A.
  */
+
+const BIOCUYO_URL = 'https://biocuyoexportaciones.com.ar';
 
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
   initNavigation();
   initProductCatalog();
-  initQuotationBuilder();
+  initFarmGallery();
   initStatsCounter();
   initFaqAccordion();
   initContactForm();
@@ -44,7 +48,6 @@ function initNavigation() {
   const navWrapper = document.querySelector('.nav-wrapper');
   const navLinks = document.querySelectorAll('.nav-link');
 
-  // Sticky navbar shadow on scroll
   window.addEventListener('scroll', () => {
     if (window.scrollY > 40) {
       header.classList.add('scrolled');
@@ -52,7 +55,6 @@ function initNavigation() {
       header.classList.remove('scrolled');
     }
 
-    // Scroll spy for active link
     const scrollPos = window.scrollY + 120;
     const sections = document.querySelectorAll('section[id]');
     sections.forEach(section => {
@@ -70,14 +72,12 @@ function initNavigation() {
     });
   });
 
-  // Mobile menu toggle
   if (mobileToggle) {
     mobileToggle.addEventListener('click', () => {
       navWrapper.classList.toggle('mobile-open');
     });
   }
 
-  // Close mobile menu on click
   navLinks.forEach(link => {
     link.addEventListener('click', () => {
       navWrapper.classList.remove('mobile-open');
@@ -86,136 +86,103 @@ function initNavigation() {
 }
 
 /* ==========================================================================
-   PRODUCT CATALOG DATA & INTERACTIONS
-   ========================================================================== */
-/* ==========================================================================
-   PRODUCT CATALOG DATA & INTERACTIONS
+   OFFICIAL PRODUCT CATALOG DATA (AGRONOMIC FOCUS — NO LOGISTICS DATA)
+   Nota: Textos descriptivos, tenores de aromatización y fincas de origen
+   estructurados para actualización directa con los textos definitivos de la cliente.
    ========================================================================== */
 const PRODUCTS_DATA = [
   {
-    id: 'ajo-morado-isabella',
-    name: 'Ajo Morado Isabella (Purple Spring)',
+    id: 'ajo-morado',
+    contactValue: 'ajo-morado',
+    name: 'Ajo Morado',
     category: 'ajos',
-    categoryName: 'Ajos Especiales',
-    badge: 'Variedad Más Valiosa',
+    categoryName: 'Especialidad en Ajo',
+    badge: 'Variedad Insignia',
     badgeType: 'garlic',
     image: 'assets/images/ajo-morado-10.jpg',
-    description: 'Nuestra variedad estrella. Bulbos firmes con estrías púrpuras vivas, gran aroma y el sabor más intenso y demandado en el mercado internacional.',
-    calibers: 'Calibre 4 (45-50mm) a 7 (65mm+)',
-    packaging: 'Cajas de cartón 10kg, 13.6kg (30 lbs) o mallas 250g - 1kg',
-    shelfLife: '8 a 10 meses',
-    harvestTime: 'Noviembre - Enero (Hemisferio Sur)',
+    placeholderIcon: '🧄',
+    description: 'Una de nuestras dos variedades insignia cultivadas en Mendoza. Bulbos firmes con estrías violáceas intensas, gran equilibrio aromático y cosecha temprana en el Valle de Uco.',
+    aroma: 'Aromático equilibrado y penetrante',
+    finca: 'Fincas en Valle de Uco, Mendoza',
+    harvestTime: 'Noviembre – Enero',
     specs: {
-      origin: 'Valle de Uco, Mendoza - Agropettina / BioCuyo',
-      variety: 'Isabella Purple Spring Garlic',
-      moisture: 'Curado natural en secadero ventilado < 65%',
-      storageTemp: '-1°C a 2°C con ventilación continua',
-      certifications: 'Semilla libre de virus (Lab Río Negro), GlobalGAP, SENASA'
+      cultivar: 'Ajo Morado (Cultivo primario Agropettina)',
+      fincas: 'Valle de Uco, Mendoza (detalle de fincas de origen provisto por Agropettina)',
+      aromaProfile: 'Tenor de aromatización intenso y balanceado, ideal para consumo fresco y gastronomía',
+      harvest: 'Noviembre – Enero (cosecha temprana)',
+      curing: 'Secado natural cuidando temperatura y humedad para el cierre natural de las túnicas',
+      sanidad: 'Semillas 100% libres de virus mediante trabajos en laboratorios especializados'
     }
   },
   {
-    id: 'ajo-blanco-export',
-    name: 'Ajo Blanco Premium (White Garlic)',
+    id: 'ajo-colorado',
+    contactValue: 'ajo-colorado',
+    name: 'Ajo Colorado',
     category: 'ajos',
-    categoryName: 'Ajos Especiales',
-    badge: 'Gran Conservación',
-    badgeType: 'green',
-    image: 'assets/images/ajo-blanco-10.jpg',
-    description: 'Producto rústico, carnoso y altamente resistente. Posee una extraordinaria capacidad de conservación postcosecha para envíos marítimos de ultramar.',
-    calibers: 'Calibre 5 (50-55mm) a 7 (65mm+)',
-    packaging: 'Cajas de 10kg, sacos de 20kg o cajas de 30 lbs',
-    shelfLife: '9 a 11 meses',
-    harvestTime: 'Diciembre - Febrero',
-    specs: {
-      origin: 'Campos Propios Agropettina, Mendoza',
-      variety: 'Ajo Blanco Tipo Chino / Criollo Blanco',
-      moisture: 'Secado y curado tradicional al sol y cámara',
-      storageTemp: '-1.5°C a 1.5°C',
-      certifications: 'Laboratorio de Sanidad Río Negro, Trazabilidad QR'
-    }
-  },
-  {
-    id: 'ajo-colorado-italo-2015',
-    name: 'Ajo Colorado Italo 2015 (Red Garlic)',
-    category: 'ajos',
-    categoryName: 'Ajos Especiales',
-    badge: 'Variedad de Autor',
+    categoryName: 'Especialidad en Ajo',
+    badge: 'Variedad Insignia',
     badgeType: 'garlic',
-    image: 'assets/images/ajo-colorado-10.jpg',
-    description: 'Bautizado en honor a uno de nuestros hijos. Tallo duro y piel rojiza vibrante. Es el más picante, aromático y de carácter fuerte en el paladar.',
-    calibers: 'Calibre 4 a 6 (Mediano compacto)',
-    packaging: 'Cajas de 10kg y 5kg seleccionadas a mano',
-    shelfLife: '7 a 9 meses',
-    harvestTime: 'Enero - Febrero (Variedad tardía)',
+    image: 'assets/images/ajo-colorado-12.jpg',
+    placeholderIcon: '🧄',
+    description: 'Segunda variedad insignia de Agropettina adaptada al terruño mendocino. De piel rojiza vibrante, tallo firme y el perfil más intenso y aromático de nuestra producción.',
+    aroma: 'Alto tenor aromático e intenso en paladar',
+    finca: 'Fincas en Valle de Uco, Mendoza',
+    harvestTime: 'Enero – Febrero',
     specs: {
-      origin: 'Fincas Agropettina, Valle de Uco, Mendoza',
-      variety: 'Italo 2015 Red Garlic (Tallo duro)',
-      moisture: 'Curado lento y controlado',
-      storageTemp: '0°C a 2°C',
-      certifications: 'Semilla certificada 100% libre de patógenos'
+      cultivar: 'Ajo Colorado (Cultivo primario Agropettina)',
+      fincas: 'Valle de Uco, Mendoza (detalle de fincas de origen provisto por Agropettina)',
+      aromaProfile: 'Alto tenor de aromatización y sabor picante característico del terruño cuyano',
+      harvest: 'Enero – Febrero',
+      curing: 'Secado natural cuidando temperatura y humedad para evitar la deshidratación prematura',
+      sanidad: 'Semillas 100% libres de virus mediante trabajos en laboratorios especializados'
     }
   },
   {
-    id: 'ajo-dientes-pelados',
-    name: 'Dientes de Ajo Frescos al Vacío',
-    category: 'ajos',
-    categoryName: 'Ajos Especiales',
-    badge: 'Listo para Industria / Horeca',
-    badgeType: 'gold',
-    image: 'assets/images/garlic-cloves.jpg',
-    description: 'Dientes de ajo 100% naturales, limpios y desgranados, sin aditivos ni conservantes. Envasados en atmósfera modificada para el canal gastronómico.',
-    calibers: 'Selección Grano Grande',
-    packaging: 'Bolsas termoselladas 1kg, 2.5kg y 5kg',
-    shelfLife: '45 a 60 días refrigerado',
-    harvestTime: 'Disponible todo el año',
-    specs: {
-      origin: 'Planta de Procesado y Empaque Agropettina',
-      variety: 'Ajo Morado & Blanco Cuyano',
-      moisture: 'Humedad controlada 75%',
-      storageTemp: '2°C a 4°C',
-      certifications: 'HACCP, BPA, Inocuidad Alimentaria SENASA'
-    }
-  },
-  {
-    id: 'cebollas-campo-cuyo',
-    name: 'Cebolla Amarilla y Morada Seleccionada',
+    id: 'cebolla',
+    contactValue: 'cebolla',
+    name: 'Cebolla (Amarilla y Roja)',
     category: 'cebollas',
-    categoryName: 'Cebollas',
-    badge: 'Cosecha de Campo',
+    categoryName: 'Cultivos Complementarios',
+    badge: 'Producción Primaria',
     badgeType: 'gold',
-    image: 'assets/images/onions.jpg',
-    description: 'Cultivo complementario en rotación de suelo. Bulbos uniformes, túnicas secas y alta consistencia para consumo en fresco y distribución mayorista.',
-    calibers: 'Calibre 60-80mm y 80-100mm',
-    packaging: 'Mallas 10kg, 25kg o Big Bags 1.000kg',
-    shelfLife: '6 a 8 meses',
-    harvestTime: 'Enero - Abril',
+    image: null, // Reemplazar por fotografía real de cultivo de cebolla provista por la cliente
+    placeholderIcon: '🧅',
+    placeholderLabel: 'Fotografía real de cebolla próximamente',
+    description: 'Cultivada en rotación agronómica en nuestras fincas del Valle de Uco. Bulbos uniformes, túnicas firmes y excelente calidad para abastecer el mercado interno y alianzas comerciales.',
+    aroma: 'Perfil aromático fresco y definido',
+    finca: 'Fincas en Valle de Uco, Mendoza',
+    harvestTime: 'Enero – Abril',
     specs: {
-      origin: 'Valles Agrícolas de Mendoza y San Juan',
-      variety: 'Grano Español / Morada Cuyana',
-      moisture: 'Curado natural en era',
-      storageTemp: '0°C a 2°C',
-      certifications: 'BPA (Buenas Prácticas Agrícolas)'
+      cultivar: 'Cebolla Amarilla y Cebolla Roja',
+      fincas: 'Valle de Uco, Mendoza',
+      aromaProfile: 'Aroma característico y equilibrio entre dulzor y picor natural',
+      harvest: 'Enero – Abril',
+      curing: 'Secado natural cuidando temperatura y humedad para el cierre natural de las túnicas',
+      sanidad: 'Manejo agronómico sustentable con rotación de suelos'
     }
   },
   {
-    id: 'zanahoria-hortalizas-huerta',
-    name: 'Zanahorias Dulces y Verduras Frescas',
+    id: 'zanahoria',
+    contactValue: 'zanahoria',
+    name: 'Zanahoria',
     category: 'zanahorias',
-    categoryName: 'Zanahorias',
-    badge: 'Frescura de Huerta',
+    categoryName: 'Cultivos Complementarios',
+    badge: 'Producción de Campo',
     badgeType: 'green',
-    image: 'assets/images/carrots-vegetables.jpg',
-    description: 'Zanahorias de suelos arenosos, crujientes, con alto contenido de carotenos y azúcares naturales, junto a verduras frescas de estación.',
-    calibers: 'Calibre Comercial Seleccionado',
-    packaging: 'Manojos frescos o bolsas macroperforadas 5kg - 10kg',
-    shelfLife: '20 a 30 días en frío',
-    harvestTime: 'Producción escalonada',
+    image: null, // Reemplazar por fotografía real de cultivo de zanahoria provista por la cliente
+    placeholderIcon: '🥕',
+    placeholderLabel: 'Fotografía real de zanahoria próximamente',
+    description: 'Producida en suelos seleccionados del Valle de Uco con agua pura de deshielo. Raíces firmes, crujientes y de gran dulzor natural orientadas principalmente al mercado interno.',
+    aroma: 'Dulzor natural y frescura de campo',
+    finca: 'Fincas en Valle de Uco, Mendoza',
+    harvestTime: 'Producción escalonada de temporada',
     specs: {
-      origin: 'Campos con riego por goteo Agropettina',
-      variety: 'Nantesa y variedades hortícolas',
-      moisture: 'Hidroenfriado rápido al cosechar',
-      storageTemp: '1°C a 4°C',
-      certifications: 'BPA, Cultivo Sostenible'
+      cultivar: 'Zanahoria de campo',
+      fincas: 'Valle de Uco, Mendoza',
+      aromaProfile: 'Sabor dulce natural, textura crujiente y color naranja intenso',
+      harvest: 'Producción escalonada según temporada',
+      curing: 'Cosecha fresca cuidando condiciones de temperatura y humedad',
+      sanidad: 'Buenas Prácticas Agrícolas y manejo responsable del recurso hídrico'
     }
   }
 ];
@@ -226,8 +193,7 @@ let searchQuery = '';
 function initProductCatalog() {
   renderCatalog();
 
-  // Category filter clicks
-  const catPills = document.querySelectorAll('.cat-pill');
+  const catPills = document.querySelectorAll('#catalogo .cat-pill');
   catPills.forEach(pill => {
     pill.addEventListener('click', () => {
       catPills.forEach(p => p.classList.remove('active'));
@@ -237,7 +203,6 @@ function initProductCatalog() {
     });
   });
 
-  // Search input real-time listener
   const searchInput = document.getElementById('catalogSearchInput');
   if (searchInput) {
     searchInput.addEventListener('input', (e) => {
@@ -266,17 +231,27 @@ function initProductCatalog() {
   }
 }
 
+function renderPhotoPlaceholderMarkup(icon, label, sublabel = 'Fotografía real de finca provista por Agropettina') {
+  return `
+    <div class="real-photo-placeholder">
+      <div class="placeholder-icon-ring">${icon}</div>
+      <span class="placeholder-title">${label}</span>
+      <span class="placeholder-sub">${sublabel}</span>
+    </div>
+  `;
+}
+
 function renderCatalog() {
   const grid = document.getElementById('catalogGrid');
   if (!grid) return;
 
   const filtered = PRODUCTS_DATA.filter(prod => {
     const matchesCat = activeCategory === 'todos' || prod.category === activeCategory;
-    const matchesSearch = !searchQuery || 
+    const matchesSearch = !searchQuery ||
       prod.name.toLowerCase().includes(searchQuery) ||
       prod.description.toLowerCase().includes(searchQuery) ||
-      prod.calibers.toLowerCase().includes(searchQuery) ||
-      prod.packaging.toLowerCase().includes(searchQuery);
+      prod.aroma.toLowerCase().includes(searchQuery) ||
+      prod.finca.toLowerCase().includes(searchQuery);
 
     return matchesCat && matchesSearch;
   });
@@ -289,7 +264,7 @@ function renderCatalog() {
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
         <h3>No encontramos productos que coincidan</h3>
-        <p>Intenta con otros términos como "ajo morado", "cebolla", "zanahoria" o limpia el filtro de categoría.</p>
+        <p>Probá con otros términos como "ajo morado", "ajo colorado", "cebolla" o "zanahoria".</p>
       </div>
     `;
     return;
@@ -297,26 +272,29 @@ function renderCatalog() {
 
   grid.innerHTML = filtered.map(prod => {
     const badgeClass = prod.badgeType === 'garlic' ? 'badge-garlic' :
-                       prod.badgeType === 'gold' ? 'badge-gold' :
-                       prod.badgeType === 'orange' ? 'badge-gold' : 'badge-green';
+                       prod.badgeType === 'gold' ? 'badge-gold' : 'badge-green';
+
+    const mediaHtml = prod.image
+      ? `<img src="${prod.image}" alt="${prod.name} - Agropettina Valle de Uco" loading="lazy">`
+      : renderPhotoPlaceholderMarkup(prod.placeholderIcon || '🌱', prod.placeholderLabel || 'Fotografía real próximamente');
 
     return `
       <article class="product-card" data-id="${prod.id}">
         <div class="product-image-container">
-          <img src="${prod.image}" alt="${prod.name}" loading="lazy">
+          ${mediaHtml}
           <div class="product-badge-overlay">
             <span class="badge ${badgeClass}">${prod.badge}</span>
           </div>
-          <div class="product-calibers-tag">${prod.calibers}</div>
+          <div class="product-calibers-tag">${prod.harvestTime}</div>
         </div>
         <div class="product-info">
           <div class="product-category-meta">${prod.categoryName}</div>
           <h3 class="product-title">${prod.name}</h3>
           <p class="product-desc">${prod.description}</p>
-          
+
           <div class="product-specs-pills">
-            <span class="spec-chip">📦 ${prod.packaging.split(',')[0]}</span>
-            <span class="spec-chip">⏳ Vida útil: ${prod.shelfLife}</span>
+            <span class="spec-chip">🌿 ${prod.aroma}</span>
+            <span class="spec-chip">📍 ${prod.finca}</span>
           </div>
 
           <div class="product-actions">
@@ -326,14 +304,22 @@ function renderCatalog() {
                 <line x1="12" y1="16" x2="12" y2="12"></line>
                 <line x1="12" y1="8" x2="12.01" y2="8"></line>
               </svg>
-              Ficha Técnica
+              Ver Ficha Agronómica
             </button>
-            <button class="btn-add-quote" title="Añadir a Cotización" onclick="addProductToQuote('${prod.id}')">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <line x1="12" y1="5" x2="12" y2="19"></line>
-                <line x1="5" y1="12" x2="19" y2="12"></line>
+            <a
+              href="${BIOCUYO_URL}"
+              target="_blank"
+              rel="noopener"
+              class="btn-add-quote"
+              title="Cotizar exportación en Bio Cuyo Exportaciones S.A."
+              aria-label="Cotizar ${prod.name} en Bio Cuyo Exportaciones S.A."
+            >
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
               </svg>
-            </button>
+            </a>
           </div>
         </div>
       </article>
@@ -341,41 +327,52 @@ function renderCatalog() {
   }).join('');
 }
 
-// Product Technical Sheet Modal
+// Product Agronomic Sheet Modal (No logistics / container quantities)
 window.openProductModal = function(productId) {
   const prod = PRODUCTS_DATA.find(p => p.id === productId);
   if (!prod) return;
 
   const modal = document.getElementById('productDetailModal');
-  const modalImg = document.getElementById('modalProductImg');
+  const modalImageHolder = document.getElementById('modalImageHolder');
   const modalTitle = document.getElementById('modalProductTitle');
   const modalCat = document.getElementById('modalProductCategory');
   const modalDesc = document.getElementById('modalProductDesc');
   const modalSpecsList = document.getElementById('modalSpecsList');
-  const modalAddBtn = document.getElementById('modalAddQuoteBtn');
+  const modalContactBtn = document.getElementById('modalContactBtn');
 
-  if (modalImg) modalImg.src = prod.image;
+  if (modalImageHolder) {
+    if (prod.image) {
+      modalImageHolder.innerHTML = `<img id="modalProductImg" src="${prod.image}" alt="${prod.name}">`;
+    } else {
+      modalImageHolder.innerHTML = renderPhotoPlaceholderMarkup(
+        prod.placeholderIcon || '🌱',
+        prod.placeholderLabel || 'Fotografía real próximamente'
+      );
+    }
+  }
+
   if (modalTitle) modalTitle.textContent = prod.name;
   if (modalCat) modalCat.textContent = prod.categoryName;
   if (modalDesc) modalDesc.textContent = prod.description;
 
   if (modalSpecsList) {
     modalSpecsList.innerHTML = `
-      <tr><td>Variedad botánica:</td><td>${prod.specs.variety}</td></tr>
-      <tr><td>Origen y cultivo:</td><td>${prod.specs.origin}</td></tr>
-      <tr><td>Calibres disponibles:</td><td>${prod.calibers}</td></tr>
-      <tr><td>Formatos de empaque:</td><td>${prod.packaging}</td></tr>
-      <tr><td>Época de cosecha:</td><td>${prod.harvestTime}</td></tr>
-      <tr><td>Vida útil estimada:</td><td>${prod.shelfLife}</td></tr>
-      <tr><td>Temperatura conservación:</td><td>${prod.specs.storageTemp}</td></tr>
-      <tr><td>Certificaciones de inocuidad:</td><td>${prod.specs.certifications}</td></tr>
+      <tr><td>Variedad / Cultivo:</td><td>${prod.specs.cultivar}</td></tr>
+      <tr><td>Fincas de origen:</td><td>${prod.specs.fincas}</td></tr>
+      <tr><td>Tenor de aromatización:</td><td>${prod.specs.aromaProfile}</td></tr>
+      <tr><td>Época de cosecha:</td><td>${prod.specs.harvest}</td></tr>
+      <tr><td>Secado y curado:</td><td>${prod.specs.curing}</td></tr>
+      <tr><td>Sanidad vegetal:</td><td>${prod.specs.sanidad}</td></tr>
     `;
   }
 
-  if (modalAddBtn) {
-    modalAddBtn.onclick = () => {
-      addProductToQuote(prod.id);
+  if (modalContactBtn) {
+    modalContactBtn.onclick = () => {
       modal.classList.remove('active');
+      const subjectSelect = document.getElementById('contactSubject');
+      if (subjectSelect && prod.contactValue) {
+        subjectSelect.value = prod.contactValue;
+      }
     };
   }
 
@@ -383,174 +380,171 @@ window.openProductModal = function(productId) {
 };
 
 /* ==========================================================================
-   INTERACTIVE QUOTE CALCULATOR / ORDER BUILDER
+   DEDICATED FARM PHOTO GALLERY & LIGHTBOX (ZERO AI IMAGES)
    ========================================================================== */
-let quoteCart = [
-  { productId: 'ajo-morado-isabella', quantity: '5', unit: 'Toneladas' },
-  { productId: 'cebollas-campo-cuyo', quantity: '3', unit: 'Toneladas' }
+const FARM_GALLERY_DATA = [
+  {
+    id: 'gal-finca-cordillera',
+    category: 'fincas',
+    categoryLabel: 'Fincas y Montaña',
+    title: 'Fincas con Vista a la Cordillera de los Andes',
+    caption: 'Espacio reservado para las fotografías reales de nuestras fincas y paisajes cordilleranos en el Valle de Uco.',
+    image: null, // Reemplazar por fotografía real provista por la cliente
+    placeholderIcon: '🏔️',
+    featured: false
+  },
+  {
+    id: 'gal-ajo-morado-campo',
+    category: 'cultivos',
+    categoryLabel: 'Cultivos en Campo',
+    title: 'Ajo Morado Recién Cosechado',
+    caption: 'Control de calidad en campo durante la cosecha temprana de Ajo Morado en nuestras fincas.',
+    image: 'assets/images/ajo-morado-11.jpg',
+    featured: false
+  },
+  {
+    id: 'gal-ajo-colorado-mano',
+    category: 'cultivos',
+    categoryLabel: 'Cultivos en Campo',
+    title: 'Ajo Colorado — Selección en Finca',
+    caption: 'Bulbos firmes de Ajo Colorado con piel rojiza intensa y gran expresión aromática.',
+    image: 'assets/images/ajo-colorado-12.jpg',
+    featured: false
+  },
+  {
+    id: 'gal-cultivo-riego',
+    category: 'labores',
+    categoryLabel: 'Sanidad y Labores',
+    title: 'Cultivo y Riego Localizado',
+    caption: 'Crecimiento vigoroso de plantas de ajo con manejo preciso de humedad y nutrición.',
+    image: 'assets/images/lab-instalacion.jpg',
+    featured: false
+  },
+  {
+    id: 'gal-ajo-colorado-detalle',
+    category: 'cultivos',
+    categoryLabel: 'Cultivos en Campo',
+    title: 'Estructura Interna — Ajo Colorado',
+    caption: 'Dientes compactos, sanos y de intensa coloración que distinguen al ajo del Valle de Uco.',
+    image: 'assets/images/ajo-colorado-10.jpg',
+    featured: false
+  },
+  {
+    id: 'gal-labores-suelo',
+    category: 'fincas',
+    categoryLabel: 'Fincas y Montaña',
+    title: 'Labores Agrícolas en Campo',
+    caption: 'Espacio reservado para fotografías reales de preparación de suelo, siembra y cosecha en nuestras fincas.',
+    image: null, // Reemplazar por fotografía real provista por la cliente
+    placeholderIcon: '🚜',
+    featured: false
+  },
+  {
+    id: 'gal-invernadero',
+    category: 'labores',
+    categoryLabel: 'Sanidad y Labores',
+    title: 'Multiplicación Controlada de Plantines',
+    caption: 'Lotes en invernadero que protegen el vigor y la sanidad inicial de la semilla.',
+    image: 'assets/images/lab-invernadero.jpg',
+    featured: false
+  },
+  {
+    id: 'gal-laboratorio-semillas',
+    category: 'labores',
+    categoryLabel: 'Sanidad y Labores',
+    title: 'Semillas 100% Libres de Virus',
+    caption: 'Propagación en laboratorio especializado que garantiza sanidad genética desde el origen.',
+    image: 'assets/images/lab-semillas.jpg',
+    featured: false
+  }
 ];
 
-function initQuotationBuilder() {
-  renderQuoteCart();
+let activeGalleryFilter = 'todas';
 
-  const addSelector = document.getElementById('quoteProductSelect');
-  const addQtyInput = document.getElementById('quoteQtyInput');
-  const addUnitSelect = document.getElementById('quoteUnitSelect');
-  const addItemBtn = document.getElementById('quoteAddItemBtn');
+function initFarmGallery() {
+  renderFarmGallery();
 
-  // Populate product dropdown in quote builder
-  if (addSelector) {
-    addSelector.innerHTML = PRODUCTS_DATA.map(p => `
-      <option value="${p.id}">${p.name}</option>
-    `).join('');
-  }
-
-  if (addItemBtn && addSelector && addQtyInput) {
-    addItemBtn.addEventListener('click', () => {
-      const pId = addSelector.value;
-      const qty = parseFloat(addQtyInput.value);
-      const unit = addUnitSelect ? addUnitSelect.value : 'Toneladas';
-
-      if (!qty || qty <= 0) {
-        showToast('⚠️ Ingresa una cantidad válida mayor a 0');
-        return;
-      }
-
-      const existing = quoteCart.find(item => item.productId === pId && item.unit === unit);
-      if (existing) {
-        existing.quantity = (parseFloat(existing.quantity) + qty).toString();
-      } else {
-        quoteCart.push({ productId: pId, quantity: qty.toString(), unit });
-      }
-
-      renderQuoteCart();
-      showToast('✅ Producto añadido al presupuesto');
+  const filterButtons = document.querySelectorAll('[data-gallery-filter]');
+  filterButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeGalleryFilter = btn.getAttribute('data-gallery-filter');
+      renderFarmGallery();
     });
-  }
+  });
 
-  // WhatsApp Send Button
-  const sendWhatsAppBtn = document.getElementById('quoteSendWhatsAppBtn');
-  if (sendWhatsAppBtn) {
-    sendWhatsAppBtn.addEventListener('click', handleWhatsAppQuote);
-  }
-
-  // Copy Quote Button
-  const copyQuoteBtn = document.getElementById('quoteCopyBtn');
-  if (copyQuoteBtn) {
-    copyQuoteBtn.addEventListener('click', handleCopyQuote);
+  // Lightbox modal handlers
+  const lightbox = document.getElementById('galleryLightboxModal');
+  const lightboxCloseBtn = document.getElementById('lightboxCloseBtn');
+  if (lightbox && lightboxCloseBtn) {
+    lightboxCloseBtn.addEventListener('click', () => {
+      lightbox.classList.remove('active');
+    });
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove('active');
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        lightbox.classList.remove('active');
+      }
+    });
   }
 }
 
-window.addProductToQuote = function(productId) {
-  const existing = quoteCart.find(item => item.productId === productId);
-  if (existing) {
-    existing.quantity = (parseFloat(existing.quantity) + 1).toString();
-  } else {
-    quoteCart.push({ productId, quantity: '1', unit: 'Toneladas' });
-  }
-  renderQuoteCart();
-  showToast('🧺 Producto añadido al cotizador');
-  
-  // Optional smooth scroll to quotation if requested
-  const quoteSection = document.getElementById('cotizador');
-  if (quoteSection && window.innerWidth < 768) {
-    quoteSection.scrollIntoView({ behavior: 'smooth' });
-  }
-};
+function renderFarmGallery() {
+  const grid = document.getElementById('farmGalleryGrid');
+  if (!grid) return;
 
-window.removeQuoteItem = function(index) {
-  quoteCart.splice(index, 1);
-  renderQuoteCart();
-  showToast('🗑️ Producto eliminado de la cotización');
-};
+  const items = FARM_GALLERY_DATA.filter(item =>
+    activeGalleryFilter === 'todas' || item.category === activeGalleryFilter
+  );
 
-function renderQuoteCart() {
-  const container = document.getElementById('quoteItemsList');
-  const countBadge = document.getElementById('quoteItemsCount');
-  if (!container) return;
+  grid.innerHTML = items.map(item => {
+    if (item.image) {
+      return `
+        <figure class="farm-gallery-item ${item.featured && activeGalleryFilter === 'todas' ? 'featured' : ''}" onclick="openGalleryLightbox('${item.id}')" tabindex="0" role="button" aria-label="Ampliar fotografía: ${item.title}">
+          <img src="${item.image}" alt="${item.title} - Agropettina" loading="lazy">
+          <span class="gallery-cat-badge">${item.categoryLabel}</span>
+          <figcaption class="farm-gallery-overlay">
+            <h4>${item.title}</h4>
+            <p>${item.caption}</p>
+          </figcaption>
+        </figure>
+      `;
+    }
 
-  if (countBadge) {
-    countBadge.textContent = `${quoteCart.length} producto${quoteCart.length === 1 ? '' : 's'}`;
-  }
-
-  if (quoteCart.length === 0) {
-    container.innerHTML = `
-      <div class="quote-empty-msg">
-        <p>No tienes productos en tu cotización aún.</p>
-        <span style="font-size: 0.8rem; opacity: 0.8;">Selecciona productos desde el catálogo o utiliza el formulario de arriba.</span>
-      </div>
-    `;
-    return;
-  }
-
-  container.innerHTML = quoteCart.map((item, idx) => {
-    const prod = PRODUCTS_DATA.find(p => p.id === item.productId) || { name: 'Producto' };
     return `
-      <div class="quote-item-row">
-        <div>
-          <div class="quote-item-title">${prod.name}</div>
-          <div class="quote-item-qty">Cantidad: <strong>${item.quantity} ${item.unit}</strong></div>
-        </div>
-        <button class="quote-item-remove" onclick="removeQuoteItem(${idx})" title="Eliminar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <polyline points="3 6 5 6 21 6"></polyline>
-            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
-          </svg>
-        </button>
+      <div class="farm-gallery-item farm-gallery-pending ${item.featured && activeGalleryFilter === 'todas' ? 'featured' : ''}">
+        <span class="gallery-cat-badge">${item.categoryLabel}</span>
+        ${renderPhotoPlaceholderMarkup(item.placeholderIcon || '📷', item.title, 'Fotografía real próximamente')}
       </div>
     `;
   }).join('');
 }
 
-function generateQuoteSummaryText() {
-  const clientName = document.getElementById('quoteClientName')?.value || 'Cliente Mayorista / Distribuidor';
-  const destination = document.getElementById('quoteDestination')?.value || 'Por definir';
-  const notes = document.getElementById('quoteNotes')?.value || 'Sin observaciones adicionales';
+window.openGalleryLightbox = function(itemId) {
+  const item = FARM_GALLERY_DATA.find(g => g.id === itemId);
+  if (!item || !item.image) return;
 
-  let text = `*SOLICITUD DE COTIZACIÓN - AGROPETTINA S.A.S.*\n`;
-  text += `👤 *Cliente:* ${clientName}\n`;
-  text += `📍 *Destino / Puerto de entrega:* ${destination}\n\n`;
-  text += `📦 *PRODUCTOS SOLICITADOS:*\n`;
+  const lightbox = document.getElementById('galleryLightboxModal');
+  const img = document.getElementById('lightboxImg');
+  const cat = document.getElementById('lightboxCategory');
+  const title = document.getElementById('lightboxTitle');
+  const caption = document.getElementById('lightboxCaption');
 
-  if (quoteCart.length === 0) {
-    text += `(Ningún producto seleccionado en la lista interactiva)\n`;
-  } else {
-    quoteCart.forEach((item, i) => {
-      const prod = PRODUCTS_DATA.find(p => p.id === item.productId);
-      text += `${i + 1}. ${prod ? prod.name : 'Producto'}: ${item.quantity} ${item.unit} (${prod ? prod.calibers : ''})\n`;
-    });
+  if (img) {
+    img.src = item.image;
+    img.alt = item.title;
   }
+  if (cat) cat.textContent = item.categoryLabel;
+  if (title) title.textContent = item.title;
+  if (caption) caption.textContent = item.caption;
 
-  text += `\n📝 *Notas:* ${notes}\n`;
-  text += `🌐 Solicitud enviada a través de la web oficial de Agropettina (Valle de Uco, Mendoza).`;
-
-  return text;
-}
-
-function handleWhatsAppQuote() {
-  if (quoteCart.length === 0) {
-    showToast('⚠️ Agrega al menos un producto para cotizar');
-    return;
-  }
-  const message = generateQuoteSummaryText();
-  // WhatsApp company phone (Mendoza, Argentina)
-  const phone = "5492610000000"; // Reemplazable por el número de ventas de Agropettina
-  const url = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-  window.open(url, '_blank');
-}
-
-function handleCopyQuote() {
-  if (quoteCart.length === 0) {
-    showToast('⚠️ La lista de cotización está vacía');
-    return;
-  }
-  const message = generateQuoteSummaryText();
-  navigator.clipboard.writeText(message).then(() => {
-    showToast('📋 ¡Cotización copiada al portapapeles!');
-  }).catch(() => {
-    showToast('⚠️ No se pudo copiar automáticamente');
-  });
-}
+  if (lightbox) lightbox.classList.add('active');
+};
 
 /* ==========================================================================
    ANIMATED STATS COUNTER
@@ -574,23 +568,29 @@ function initStatsCounter() {
 }
 
 function animateCounter(el, target) {
-  let start = 0;
-  const duration = 1800;
+  const duration = 1600;
   const startTime = performance.now();
+  const isYear = target >= 1900 && target <= 2100;
+  const startValue = isYear ? 1990 : 0;
+
+  function formatNum(val) {
+    return isYear ? val.toString() : val.toLocaleString('es-ES');
+  }
 
   function updateCount(currentTime) {
     const elapsed = currentTime - startTime;
     const progress = Math.min(elapsed / duration, 1);
-    // Ease-out expo
     const easeOut = 1 - Math.pow(2, -10 * progress);
-    const current = Math.floor(easeOut * target);
-    
-    el.childNodes[0].textContent = current.toLocaleString('es-ES');
+    const current = Math.floor(startValue + easeOut * (target - startValue));
+
+    if (el.childNodes[0]) {
+      el.childNodes[0].textContent = formatNum(current);
+    }
 
     if (progress < 1) {
       requestAnimationFrame(updateCount);
-    } else {
-      el.childNodes[0].textContent = target.toLocaleString('es-ES');
+    } else if (el.childNodes[0]) {
+      el.childNodes[0].textContent = formatNum(target);
     }
   }
 
@@ -607,7 +607,6 @@ function initFaqAccordion() {
     if (btn) {
       btn.addEventListener('click', () => {
         const isActive = item.classList.contains('active');
-        // Close others
         faqItems.forEach(other => other.classList.remove('active'));
         if (!isActive) {
           item.classList.add('active');
@@ -618,7 +617,7 @@ function initFaqAccordion() {
 }
 
 /* ==========================================================================
-   CONTACT FORM
+   INTERNAL CONTACT FORM
    ========================================================================== */
 function initContactForm() {
   const form = document.getElementById('contactForm');
@@ -632,7 +631,7 @@ function initContactForm() {
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin">
           <circle cx="12" cy="12" r="10"></circle>
           <path d="M12 2a10 10 0 0 1 10 10"></path>
-        </svg> Enviando mensaje...
+        </svg> Enviando consulta...
       `;
       submitBtn.disabled = true;
 
@@ -640,8 +639,8 @@ function initContactForm() {
         submitBtn.innerHTML = originalText;
         submitBtn.disabled = false;
         form.reset();
-        showToast('🎉 ¡Gracias por contactarnos! Un asesor agrícola se comunicará en breve.');
-      }, 1200);
+        showToast('🎉 ¡Gracias por escribirnos! Nuestro equipo de Agropettina se comunicará a la brevedad.');
+      }, 1100);
     });
   }
 }
